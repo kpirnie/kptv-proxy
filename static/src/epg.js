@@ -9,7 +9,7 @@ async function loadEPGs() {
         renderEPGs(epgs || []);
     } catch (error) {
         document.getElementById('epgs-container').innerHTML =
-            '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">Failed to load EPGs</div>';
+            '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">Failed to load EPGs</div>';
     }
 }
 
@@ -22,7 +22,7 @@ function renderEPGs(epgs) {
     const container = document.getElementById('epgs-container');
 
     if (epgs.length === 0) {
-        container.innerHTML = '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No EPGs configured</div>';
+        container.innerHTML = '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No EPGs configured</div>';
         return;
     }
 
@@ -31,21 +31,21 @@ function renderEPGs(epgs) {
             <div class="flex justify-between items-center">
                 <div class="flex-1">
                     <h4 class="text-lg font-semibold mb-1">${escapeHtml(epg.name)}</h4>
-                    <div class="text-gray-400 text-sm">${obfuscateUrl(epg.url)}</div>
+                    <div class="text-pn-text-dim text-sm">${obfuscateUrl(epg.url)}</div>
                 </div>
                 <div class="flex items-center">
                     <span class="status-indicator status-active"></span>
-                    <span class="text-sm text-gray-400">Order: ${epg.order}</span>
+                    <span class="text-sm text-pn-text-dim">Order: ${epg.order}</span>
                 </div>
             </div>
-            <div class="mt-4 pt-4 border-t border-kptv-border flex gap-2">
-                <button class="px-3 py-1 bg-kptv-blue hover:bg-kptv-blue-light rounded text-sm transition-colors flex items-center space-x-1"
+            <div class="mt-4 pt-4 border-t border-pn-border flex gap-2">
+                <button class="btn-primary btn-sm"
                     onclick="editEPG(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                     </svg>
                 </button>
-                <button class="px-3 py-1 bg-red-700 hover:bg-red-600 rounded text-sm transition-colors flex items-center space-x-1"
+                <button class="btn-danger btn-sm"
                     onclick="deleteEPG(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>

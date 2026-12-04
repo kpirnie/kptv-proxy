@@ -26,7 +26,7 @@ function renderStreamSelector(data) {
     const container = document.getElementById('stream-selector-content');
 
     if (data.streams.length === 0) {
-        container.innerHTML = '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No streams found</div>';
+        container.innerHTML = '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No streams found</div>';
         return;
     }
 
@@ -35,19 +35,19 @@ function renderStreamSelector(data) {
 
     container.innerHTML = `
         <div class="mb-4 flex items-center gap-3">
-            <span class="text-sm text-gray-400">Drag to reorder &mdash; saves on drop</span>
+            <span class="text-sm text-pn-text-dim">Drag to reorder &mdash; saves on drop</span>
             <button id="reset-order-btn" type="button"
-                class="px-3 py-1 text-xs font-semibold bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border text-white rounded"
+                class="btn-ghost btn-sm"
                 onclick="resetStreamOrder()">
                 Reset
             </button>
             <button id="revive-all-btn" type="button"
-                class="px-3 py-1 text-xs font-semibold bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border text-white rounded"
+                class="btn-ghost btn-sm"
                 onclick="reviveAllDeadStreams()"
                 title="Revive every auto-dead stream across all channels (manually killed streams are preserved)">
                 Revive All Dead
             </button>
-            <span id="order-save-status" class="text-xs text-gray-500"></span>
+            <span id="order-save-status" class="text-xs text-pn-text-dim"></span>
         </div>
         <div id="streams-container">
             ${renderStreamCards(data)}
@@ -72,17 +72,17 @@ function renderStreamCards(data) {
         const reasonText = deadReason === 'manual' ? 'Manually Killed' :
             deadReason === 'auto_blocked' ? 'Auto-Blocked (Too Many Failures)' : 'Dead';
         const cardClass = originalIndex === data.currentStreamIndex
-            ? 'bg-kptv-blue/20 border-kptv-blue'
-            : isDead ? 'bg-kptv-gray-light' : 'bg-kptv-gray';
+            ? 'bg-pn-accent-dim border-pn-accent'
+            : isDead ? 'bg-pn-input border-pn-border' : 'bg-pn-card border-pn-border';
 
         return `
-            <div class="stream-card ${cardClass} ${isDead ? 'dead-stream' : ''} border border-kptv-border rounded p-3 mb-2 cursor-grab active:cursor-grabbing"
+            <div class="stream-card ${cardClass} ${isDead ? 'dead-stream' : ''} border rounded-pn p-3 mb-2 cursor-grab active:cursor-grabbing"
                 data-original-index="${originalIndex}"
                 data-hash="${escapeAttr(stream.hash)}"
                 style="touch-action: none;">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center flex-1">
-                        <div class="flex items-center mr-3 text-gray-600 cursor-grab">
+                        <div class="flex items-center mr-3 text-pn-text-dim cursor-grab">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
                             </svg>
@@ -90,9 +90,9 @@ function renderStreamCards(data) {
                         <div class="flex-1">
                             <div class="font-bold flex items-center gap-2">
                                 Stream ${displayIndex + 1}
-                                ${originalIndex === data.preferredStreamIndex ? '<span class="px-2 py-0.5 bg-green-700 text-white text-xs rounded">Preferred</span>' : ''}
-                                ${originalIndex === data.currentStreamIndex ? '<span class="px-2 py-0.5 bg-kptv-blue text-white text-xs rounded">Current</span>' : ''}
-                                ${isDead ? `<span class="px-2 py-0.5 bg-red-700 text-white text-xs rounded" title="${reasonText}">DEAD</span>` : ''}
+                                ${originalIndex === data.preferredStreamIndex ? '<span class="chip chip-success">Preferred</span>' : ''}
+                                ${originalIndex === data.currentStreamIndex ? '<span class="chip">Current</span>' : ''}
+                                ${isDead ? `<span class="chip chip-danger" title="${reasonText}">DEAD</span>` : ''}
                             </div>
                             ${stream.attributes['tvg-name'] ? `
                                 <div class="text-sm">Name: ${escapeHtml(stream.attributes['tvg-name'])}</div>
@@ -100,27 +100,27 @@ function renderStreamCards(data) {
                             ${stream.attributes['group-title'] ? `
                                 <div class="text-sm">Group: ${escapeHtml(stream.attributes['group-title'])}</div>
                             ` : ''}
-                            <div class="text-sm text-gray-400">
+                            <div class="text-sm text-pn-text-dim">
                                 Source: ${escapeHtml(stream.sourceName)} (Order: ${escapeHtml(stream.sourceOrder)})
                             </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 ml-4">
                         ${isDead
-                ? `<a href="#" class="text-green-500 hover:text-green-400" title="Make Live (${reasonText})"
+                ? `<a href="#" class="text-pn-success hover:text-pn-accent" title="Make Live (${reasonText})"
                                 data-action="revive" data-index="${originalIndex}">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                                 </svg>
                               </a>`
-                : `<a href="#" class="text-kptv-blue hover:text-kptv-blue-light" title="Activate Stream"
+                : `<a href="#" class="text-pn-accent hover:text-pn-lime" title="Activate Stream"
                                 data-action="select" data-index="${originalIndex}">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                 </svg>
                               </a>
-                              <a href="#" class="text-red-500 hover:text-red-400" title="Mark as Dead"
+                              <a href="#" class="text-pn-danger hover:text-pn-danger/80" title="Mark as Dead"
                                 data-action="kill" data-index="${originalIndex}">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
@@ -128,7 +128,7 @@ function renderStreamCards(data) {
                               </a>`
             }
                         <a href="#"
-                            class="${data.obfuscated ? 'text-gray-600 cursor-not-allowed' : 'text-gray-400 hover:text-white'}"
+                            class="${data.obfuscated ? 'text-pn-text-dim opacity-50 cursor-not-allowed' : 'text-pn-text-dim hover:text-pn-white'}"
                             title="${data.obfuscated ? 'URL obfuscated - cannot copy' : 'Copy stream URL'}"
                             ${data.obfuscated ? '' : `data-action="copy" data-url="${escapeAttr(stream.url)}"`}>
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

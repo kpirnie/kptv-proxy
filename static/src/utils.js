@@ -118,18 +118,19 @@ function generatePassword(length = 24) {
  * Displays a temporary toast notification in the top-right corner.
  * Auto-dismisses after 5 seconds.
  * @param {string} message - Notification message text
- * @param {string} type - Notification type: primary, success, warning, danger
+ * @param {string} type - Notification type: primary, success, warning, danger, info
  */
 function showNotification(message, type = 'primary') {
     const container = document.getElementById('notification-container');
     const notification = document.createElement('div');
-    const bgColors = {
-        primary: 'bg-kptv-blue',
-        success: 'bg-green-700',
-        warning: 'bg-orange-700',
-        danger: 'bg-red-700'
+    const typeClasses = {
+        primary: 'notification-primary',
+        success: 'notification-success',
+        warning: 'notification-warning',
+        danger: 'notification-danger',
+        info: 'notification-info'
     };
-    notification.className = `notification ${bgColors[type]} text-white px-4 py-3 rounded shadow-lg`;
+    notification.className = `notification ${typeClasses[type] || typeClasses.primary} px-4 py-3`;
     notification.textContent = message;
     container.appendChild(notification);
     setTimeout(() => notification.remove(), 5000);

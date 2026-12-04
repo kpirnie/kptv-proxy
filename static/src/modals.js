@@ -58,7 +58,7 @@ function showLoadingOverlay(message = 'Loading...') {
     const overlay = document.getElementById('loading-overlay');
     overlay.querySelector('div').innerHTML = `
         <div class="spinner mx-auto"></div>
-        <div class="mt-2 text-white">${message}</div>
+        <div class="mt-2 text-pn-white">${message}</div>
     `;
     overlay.classList.add('active');
 }

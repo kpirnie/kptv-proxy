@@ -20,7 +20,7 @@ async function loadMetadata() {
         renderMetadata();
     } catch (error) {
         document.getElementById('meta-list').innerHTML =
-            '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">Failed to load metadata</div>';
+            '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">Failed to load metadata</div>';
     }
 }
 
@@ -31,7 +31,7 @@ function renderMetadata() {
     const list = document.getElementById('meta-list');
 
     if (metaEntries.length === 0) {
-        list.innerHTML = '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No local media found — add a Local Source and run a scan</div>';
+        list.innerHTML = '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No local media found — add a Local Source and run a scan</div>';
         document.getElementById('meta-pagination').innerHTML = '';
         return;
     }
@@ -41,15 +41,15 @@ function renderMetadata() {
             <div class="flex justify-between items-start gap-3">
                 <div class="shrink-0">
                     ${entry.poster
-            ? `<img src="/api/local-media/${entry.hash}/art/poster" class="w-12 rounded border border-kptv-border" alt="">`
-            : '<div class="w-12 h-16 rounded border border-kptv-border bg-kptv-gray-light"></div>'}
+            ? `<img src="/api/local-media/${entry.hash}/art/poster" class="w-12 rounded-pn border border-pn-border" alt="">`
+            : '<div class="w-12 h-16 rounded-pn border border-pn-border bg-pn-input"></div>'}
                 </div>
                 <div class="flex-1 min-w-0">
                     <h4 class="text-base font-semibold mb-1">${escapeHtml(entry.display)}</h4>
-                    <div class="text-gray-400 text-sm text-truncate">${escapeHtml(entry.group_title)}</div>
-                    <div class="text-gray-500 text-xs text-truncate mt-1">${escapeHtml(entry.path)}</div>
+                    <div class="text-pn-text-dim text-sm text-truncate">${escapeHtml(entry.group_title)}</div>
+                    <div class="text-pn-text-dim text-xs text-truncate mt-1">${escapeHtml(entry.path)}</div>
                 </div>
-                <button title="Edit" class="px-3 py-1 bg-kptv-blue hover:bg-kptv-blue-light rounded text-sm transition-colors flex items-center space-x-1 shrink-0"
+                <button title="Edit" class="btn-primary btn-sm shrink-0"
                     onclick="showMetaModal(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
@@ -61,12 +61,12 @@ function renderMetadata() {
 
     const totalPages = Math.max(1, Math.ceil(metaTotal / metaPageSize));
     document.getElementById('meta-pagination').innerHTML = `
-        <div class="text-gray-400">${metaTotal} entries</div>
+        <div class="text-pn-text-dim">${metaTotal} entries</div>
         <div class="flex items-center gap-2">
-            <button class="px-3 py-1 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+            <button class="btn-ghost btn-sm"
                 onclick="goToMetaPage(${metaPage - 1})" ${metaPage <= 1 ? 'disabled' : ''}>Prev</button>
-            <span class="text-gray-400">Page ${metaPage} of ${totalPages}</span>
-            <button class="px-3 py-1 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+            <span class="text-pn-text-dim">Page ${metaPage} of ${totalPages}</span>
+            <button class="btn-ghost btn-sm"
                 onclick="goToMetaPage(${metaPage + 1})" ${metaPage >= totalPages ? 'disabled' : ''}>Next</button>
         </div>
     `;
@@ -239,12 +239,12 @@ function renderArtPreview(containerId, entry, kind) {
     const value = kind === 'poster' ? entry.poster : entry.fanart;
 
     if (!value) {
-        container.innerHTML = '<div class="text-sm text-gray-500">None found</div>';
+        container.innerHTML = '<div class="text-sm text-pn-text-dim">None found</div>';
         return;
     }
 
     container.innerHTML = `<img src="/api/local-media/${entry.hash}/art/${kind}"
-        class="max-h-40 rounded border border-kptv-border" alt="${kind}">`;
+        class="max-h-40 rounded-pn border border-pn-border" alt="${kind}">`;
 }
 
 /**

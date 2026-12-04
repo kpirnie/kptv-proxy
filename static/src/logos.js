@@ -55,7 +55,7 @@ async function loadLogoLibrary() {
         const hashes = await apiCall("/api/logos");
 
         if (!hashes || hashes.length === 0) {
-            grid.innerHTML = '<div class="text-sm text-gray-500 col-span-6">No uploaded logos yet</div>';
+            grid.innerHTML = '<div class="text-sm text-pn-text-dim col-span-6">No uploaded logos yet</div>';
             return;
         }
 
@@ -63,7 +63,7 @@ async function loadLogoLibrary() {
             .map(
                 (hash) => `
         <img src="/api/logos/${escapeAttr(hash)}"
-            class="w-full h-14 object-contain bg-kptv-gray-light border border-kptv-border rounded cursor-pointer hover:border-kptv-blue logo-library-item"
+            class="w-full h-14 object-contain bg-pn-input border border-pn-border rounded-pn cursor-pointer hover:border-pn-accent logo-library-item"
             data-hash="${escapeAttr(hash)}" alt="">
     `
             )
@@ -76,7 +76,7 @@ async function loadLogoLibrary() {
             }
         };
     } catch (err) {
-        grid.innerHTML = '<div class="text-sm text-red-400 col-span-6">Failed to load library</div>';
+        grid.innerHTML = '<div class="text-sm text-pn-danger col-span-6">Failed to load library</div>';
     }
 }
 

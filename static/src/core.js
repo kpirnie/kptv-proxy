@@ -342,7 +342,7 @@ function setupEventListeners() {
     document.getElementById('load-global-settings').addEventListener('click', () => loadGlobalSettings());
 
     // Restart button
-    document.getElementById('restart-btn').addEventListener('click', () => restartService());
+    document.querySelectorAll('.restart-btn').forEach(btn => btn.addEventListener('click', () => restartService()));
 
     // Source buttons
     document.getElementById('add-source-btn').addEventListener('click', () => showSourceModal());

@@ -16,7 +16,7 @@
     <div id="loading-overlay" class="modal">
         <div class="text-center">
             <div class="spinner mx-auto"></div>
-            <div class="mt-2 text-white">Restarting KPTV Proxy...</div>
+            <div class="mt-2 text-pn-white">Restarting KPTV Proxy...</div>
         </div>
     </div>
 
@@ -80,7 +80,7 @@
             </button>
         </nav>
         <div class="sidebar-footer">
-            <button type="button" id="restart-btn" class="sidebar-link">
+            <button type="button" id="restart-btn" class="restart-btn sidebar-link">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
@@ -103,6 +103,33 @@
         </div>
     </aside>
 
+    <!-- topbar -->
+    <header class="app-topbar">
+        <a href="/" class="brand">
+            <img src="/static/img/kptv-logo.webp" alt="KPTV" class="brand-logo">
+            <span class="brand-product">Proxy</span>
+        </a>
+        <div class="topbar-actions">
+            <button type="button" class="restart-btn topbar-btn" aria-label="Restart">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+            </button>
+            <a href="/api-docs" target="_blank" class="topbar-btn" aria-label="API Docs">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </a>
+            <form method="POST" action="/logout" onsubmit="return confirm('Are you sure you want to log out?')">
+                <button type="submit" class="topbar-btn topbar-btn-danger" aria-label="Logout">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </header>
+
     <!-- main -->
     <main id="main-content" class="app-main">
 
@@ -113,38 +140,38 @@
 
                 <!-- STATS -->
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-4">
-                    <div class="stat-card rounded p-6 text-center">
-                        <div class="text-4xl font-bold" id="total-channels">-</div>
-                        <div class="text-sm mt-2 opacity-90">Total Channels</div>
+                    <div class="stat-card p-6 text-center">
+                        <div class="stat-value text-4xl" id="total-channels">-</div>
+                        <div class="stat-label mt-2">Total Channels</div>
                     </div>
-                    <div class="stat-card-success rounded p-6 text-center">
-                        <div class="text-4xl font-bold" id="active-streams">-</div>
-                        <div class="text-sm mt-2 opacity-90">Active Streams</div>
+                    <div class="stat-card-success p-6 text-center">
+                        <div class="stat-value text-4xl" id="active-streams">-</div>
+                        <div class="stat-label mt-2">Active Streams</div>
                     </div>
-                    <div class="stat-card-warning rounded p-6 text-center">
-                        <div class="text-4xl font-bold" id="total-sources">-</div>
-                        <div class="text-sm mt-2 opacity-90">Sources</div>
+                    <div class="stat-card-warning p-6 text-center">
+                        <div class="stat-value text-4xl" id="total-sources">-</div>
+                        <div class="stat-label mt-2">Sources</div>
                     </div>
-                    <div class="stat-card-yellow rounded p-6 text-center">
-                        <div class="text-4xl font-bold" id="total-epgs">-</div>
-                        <div class="text-sm mt-2 opacity-90">EPGs</div>
+                    <div class="stat-card-yellow p-6 text-center">
+                        <div class="stat-value text-4xl" id="total-epgs">-</div>
+                        <div class="stat-label mt-2">EPGs</div>
                     </div>
-                    <div class="stat-card-danger rounded p-6 text-center">
-                        <div class="text-4xl font-bold" id="connected-clients">-</div>
-                        <div class="text-sm mt-2 opacity-90">Connected Clients</div>
+                    <div class="stat-card-danger p-6 text-center">
+                        <div class="stat-value text-4xl" id="connected-clients">-</div>
+                        <div class="stat-label mt-2">Connected Clients</div>
                     </div>
                 </div>
 
                 <!-- statistics -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
-                    <div class="bg-kptv-gray rounded border border-kptv-border">
-                        <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3">
-                            <h3 class="text-lg font-semibold">System Status</h3>
+                    <div class="pn-card">
+                        <div class="pn-card-header">
+                            <h3 class="pn-card-title">System Status</h3>
                         </div>
                         <div class="p-4">
                             <div class="metric-row">
                                 <span>Server Status</span>
-                                <span class="px-2 py-1 bg-green-700 text-white text-xs rounded">Running</span>
+                                <span class="chip chip-success">Running</span>
                             </div>
                             <div class="metric-row">
                                 <span>Uptime</span>
@@ -165,9 +192,9 @@
                         </div>
                     </div>
 
-                    <div class="bg-kptv-gray rounded border border-kptv-border">
-                        <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3">
-                            <h3 class="text-lg font-semibold">Traffic Stats</h3>
+                    <div class="pn-card">
+                        <div class="pn-card-header">
+                            <h3 class="pn-card-title">Traffic Stats</h3>
                         </div>
                         <div class="p-4">
                             <div class="metric-row">
@@ -193,9 +220,9 @@
                         </div>
                     </div>
 
-                    <div class="bg-kptv-gray rounded border border-kptv-border">
-                        <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3">
-                            <h3 class="text-lg font-semibold">Connection Stats</h3>
+                    <div class="pn-card">
+                        <div class="pn-card-header">
+                            <h3 class="pn-card-title">Connection Stats</h3>
                         </div>
                         <div class="p-4">
                             <div class="metric-row">
@@ -223,12 +250,12 @@
                 </div>
 
                 <!-- activity -->
-                <div class="bg-kptv-gray rounded border border-kptv-border">
+                <div class="pn-card">
                     <div
-                        class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center">
-                        <h3 class="text-lg font-semibold">Active Channels</h3>
+                        class="pn-card-header justify-between">
+                        <h3 class="pn-card-title">Active Channels</h3>
                         <button
-                            class="px-3 py-1 bg-kptv-blue hover:bg-kptv-blue-light rounded text-sm transition-colors flex items-center space-x-1"
+                            class="btn-primary btn-sm"
                             id="refresh-channels">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -252,59 +279,59 @@
             <!-- global settings -->
             <div>
                 <form id="global-settings-form">
-                    <div class="bg-kptv-gray rounded border border-kptv-border">
-                        <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3">
-                            <h3 class="text-lg font-semibold">Global Settings</h3>
+                    <div class="pn-card">
+                        <div class="pn-card-header">
+                            <h3 class="pn-card-title">Global Settings</h3>
                         </div>
                         <div class="p-4">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <!--base url-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Base URL</label>
+                                    <label class="form-label">Base URL</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="url" name="baseURL" placeholder="http://localhost:8080">
                                 </div>
                                 <!--import refresh-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Import Refresh Interval</label>
+                                    <label class="form-label">Import Refresh Interval</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" name="importRefreshInterval" placeholder="12h">
                                 </div>
                                 <!--buffersize per stream-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Buffer Size Per Stream (MB)</label>
+                                    <label class="form-label">Buffer Size Per Stream (MB)</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" name="bufferSizePerStream" min="1" max="256">
                                 </div>
                                 <!--cache duration-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Cache Duration</label>
+                                    <label class="form-label">Cache Duration</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" name="cacheDuration" placeholder="30m">
                                 </div>
                                 <!--worker threads-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Worker Threads</label>
+                                    <label class="form-label">Worker Threads</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" name="workerThreads" min="1" max="32">
                                 </div>
                                 <!--max connections-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Max Connections to App</label>
+                                    <label class="form-label">Max Connections to App</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" name="maxConnectionsToApp" min="1" max="1000">
                                 </div>
                                 <!--default sort-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Sort Field</label>
+                                    <label class="form-label">Sort Field</label>
                                     <select
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         name="sortField">
                                         <option value="tvg-name">Name</option>
                                         <option value="tvg-id">ID</option>
@@ -317,9 +344,9 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Sort Direction</label>
+                                    <label class="form-label">Sort Direction</label>
                                     <select
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         name="sortDirection">
                                         <option value="asc">Ascending</option>
                                         <option value="desc">Descending</option>
@@ -327,86 +354,86 @@
                                 </div>
                                 <!--stream timeout-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Global Stream Timeout</label>
+                                    <label class="form-label">Global Stream Timeout</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" name="streamTimeout" placeholder="30s">
                                 </div>
                                 <!--response header timeout-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Response Header Timeout</label>
+                                    <label class="form-label">Response Header Timeout</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" name="responseHeaderTimeout" placeholder="10s">
                                 </div>
                                 <!--stream queue wait-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">VOD Queue Wait</label>
+                                    <label class="form-label">VOD Queue Wait</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" name="streamQueueWait" placeholder="15s">
-                                    <div class="text-xs text-gray-400 mt-1">How long a movie/series request waits for a free provider connection before answering 503 (default: 15s; 0s disables queueing)</div>
+                                    <div class="text-xs text-pn-text-dim mt-1">How long a movie/series request waits for a free provider connection before answering 503 (default: 15s; 0s disables queueing)</div>
                                 </div>
                                 <!--slow client buffer-->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Slow Client Buffer (chunks)</label>
+                                    <label class="form-label">Slow Client Buffer (chunks)</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" name="slowClientBufferChunks" min="4" max="128">
-                                    <div class="text-xs text-gray-400 mt-1">Chunks to queue per client before dropping slow connections (default: 16, ~0.5s at HD bitrates)</div>
+                                    <div class="text-xs text-pn-text-dim mt-1">Chunks to queue per client before dropping slow connections (default: 16, ~0.5s at HD bitrates)</div>
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-6">
                                 <!--ffmpeg-->
                                 <div>
-                                    <h4 class="text-base font-semibold mb-3 pb-2 border-b border-kptv-border">FFMPEG
+                                    <h4 class="eyebrow mb-3 pb-2 border-b border-pn-border">FFMPEG
                                         Settings</h4>
                                     <label class="flex items-center mb-3">
                                         <input class="mr-2" type="checkbox" name="ffmpegMode">
                                         <span>Use FFmpeg Proxy Mode</span>
                                     </label>
                                     <div class="mb-3">
-                                        <label class="block text-sm font-medium mb-1">Pre-Input Arguments</label>
+                                        <label class="form-label">Pre-Input Arguments</label>
                                         <input
-                                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                            class="form-input"
                                             type="text" name="ffmpegPreInput" placeholder="-re -rtsp_transport tcp">
-                                        <div class="text-xs text-gray-400 mt-1">Space-separated arguments before -i
+                                        <div class="text-xs text-pn-text-dim mt-1">Space-separated arguments before -i
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium mb-1">Pre-Output Arguments</label>
+                                        <label class="form-label">Pre-Output Arguments</label>
                                         <input
-                                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                            class="form-input"
                                             type="text" name="ffmpegPreOutput"
                                             placeholder="-c copy -movflags frag_keyframe+empty_moov">
-                                        <div class="text-xs text-gray-400 mt-1">Space-separated arguments before output
+                                        <div class="text-xs text-pn-text-dim mt-1">Space-separated arguments before output
                                         </div>
                                     </div>
                                 </div>
                                 <!--tmdb setting-->
                                 <div>
-                                    <h4 class="text-base font-semibold mb-3 pb-2 border-b border-kptv-border">TMDB
+                                    <h4 class="eyebrow mb-3 pb-2 border-b border-pn-border">TMDB
                                         Metadata</h4>
                                     <label class="flex items-center mb-3">
                                         <input class="mr-2" type="checkbox" name="tmdbEnabled">
                                         <span>Enable TMDB Remote Enrichment</span>
                                     </label>
                                     <div>
-                                        <label class="block text-sm font-medium mb-1">TMDB API Key</label>
+                                        <label class="form-label">TMDB API Key</label>
                                         <input
-                                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                            class="form-input"
                                             type="text" name="tmdbApiKey" placeholder="TMDB v3 API key">
-                                        <div class="text-xs text-gray-400 mt-1">Used to fill missing local media
+                                        <div class="text-xs text-pn-text-dim mt-1">Used to fill missing local media
                                             metadata and download posters/fanart during a scan</div>
                                     </div>
                                 </div>
                                 <!--system settings-->
                                 <div>
-                                    <h4 class="text-base font-semibold mb-3 pb-2 border-b border-kptv-border">System
+                                    <h4 class="eyebrow mb-3 pb-2 border-b border-pn-border">System
                                         Settings</h4>
                                     <div class="mb-3">
-                                        <label class="block text-sm font-medium mb-1">Log Level</label>
+                                        <label class="form-label">Log Level</label>
                                         <div class="grid grid-cols-2 gap-2">
                                             <label class="flex items-center">
                                                 <input class="mr-2" type="radio" name="logLevel" value="NONE">
@@ -429,7 +456,7 @@
                                                 <span>DEBUG</span>
                                             </label>
                                         </div>
-                                        <div class="text-xs text-gray-400 mt-2">Controls verbosity of application logs
+                                        <div class="text-xs text-pn-text-dim mt-2">Controls verbosity of application logs
                                         </div>
                                     </div>
                                     <label class="flex items-center mb-2">
@@ -444,9 +471,9 @@
                             </div>
                         </div>
                         <!--button-->
-                        <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex flex-wrap gap-2">
+                        <div class="border-t border-pn-border bg-pn-input px-4 py-3 flex flex-wrap gap-2">
                             <button
-                                class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center space-x-2"
+                                class="btn-primary"
                                 type="submit">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -455,7 +482,7 @@
                                 <span class="hidden md:inline">Save & Restart</span>
                             </button>
                             <button
-                                class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors flex items-center space-x-2"
+                                class="btn-ghost"
                                 type="button" id="load-global-settings">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -473,7 +500,7 @@
             <div>
                 <div class="mb-4">
                     <button
-                        class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center space-x-2"
+                        class="btn-primary"
                         id="add-xc-account-btn">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -484,11 +511,11 @@
                 <div id="xc-accounts-container"></div>
                 <div class="mt-6">
                     <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-base font-semibold pb-2 border-b border-kptv-border w-full">API Tokens</h3>
+                        <h3 class="text-base font-semibold pb-2 border-b border-pn-border w-full">API Tokens</h3>
                     </div>
                     <div class="mb-4">
                         <button
-                            class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center space-x-2"
+                            class="btn-primary"
                             id="add-token-btn">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -502,12 +529,12 @@
 
             <!-- source -->
             <div>
-                <div class="border-b border-kptv-border mb-4">
+                <div class="border-b border-pn-border mb-4">
                     <nav class="flex flex-wrap -mb-px text-sm font-medium">
-                        <button class="srctype-tab-btn active px-4 py-3 border-b-2 border-kptv-blue text-kptv-blue"
+                        <button class="srctype-tab-btn subtab-btn active"
                             data-tab="0">Remote Sources</button>
                         <button
-                            class="srctype-tab-btn px-4 py-3 border-b-2 border-transparent hover:text-gray-300 hover:border-gray-300"
+                            class="srctype-tab-btn subtab-btn"
                             data-tab="1">Local Sources</button>
                     </nav>
                 </div>
@@ -515,7 +542,7 @@
                     <div class="active">
                         <div class="mb-4">
                             <button
-                                class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center space-x-2"
+                                class="btn-primary"
                                 id="add-source-btn">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
@@ -529,7 +556,7 @@
                     <div>
                         <div class="mb-4 flex gap-2">
                             <button
-                                class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center space-x-2"
+                                class="btn-primary"
                                 id="add-local-source-btn">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
@@ -538,7 +565,7 @@
                                 <span>Add Source</span>
                             </button>
                             <button
-                                class="px-4 py-2 bg-green-700 hover:bg-green-600 rounded transition-colors flex items-center space-x-2"
+                                class="btn-secondary"
                                 id="scan-all-local-btn">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -556,7 +583,7 @@
             <div>
                 <div class="mb-4 flex gap-2">
                     <button
-                        class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center space-x-2"
+                        class="btn-primary"
                         id="add-epg-btn">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -564,7 +591,7 @@
                         <span>Add EPG</span>
                     </button>
                     <button
-                        class="px-4 py-2 bg-green-700 hover:bg-green-600 rounded transition-colors flex items-center space-x-2"
+                        class="btn-secondary"
                         id="add-sd-account-btn">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -574,22 +601,22 @@
                 </div>
                 <div id="epgs-container"></div>
                 <div class="mt-6">
-                    <h3 class="text-base font-semibold mb-3 pb-2 border-b border-kptv-border">Schedules Direct Accounts</h3>
+                    <h3 class="eyebrow mb-3 pb-2 border-b border-pn-border">Schedules Direct Accounts</h3>
                     <div id="sd-accounts-container"></div>
                 </div>
             </div>
 
             <!-- channels -->
             <div>
-                <div class="bg-kptv-gray rounded border border-kptv-border">
+                <div class="pn-card">
                     <div
-                        class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                        <h3 class="text-lg font-semibold">All Channels</h3>
+                        class="pn-card-header flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <h3 class="pn-card-title">All Channels</h3>
                         <div class="flex w-full sm:w-auto gap-2">
                             <input
-                                class="flex-1 sm:flex-initial sm:w-64 bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue text-sm"
+                                class="flex-1 sm:flex-initial sm:w-64 bg-pn-input border border-pn-border rounded-pn px-3 py-2 text-pn-text focus:outline-hidden focus:border-pn-accent text-sm"
                                 type="text" placeholder="Search channels..." id="channel-search">
-                            <button class="px-3 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                            <button class="btn-primary btn-sm"
                                 id="refresh-all-channels">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -597,24 +624,24 @@
                                     </path>
                                 </svg>
                             </button>
-                            <button class="px-3 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors text-sm"
+                            <button class="btn-ghost btn-sm"
                                 id="pull-epg-logos-btn">Pull Logos</button>
                         </div>
                     </div>
-                    <div id="group-filter-btns" class="px-4 py-2 border-b border-kptv-border flex flex-wrap gap-2"></div>
+                    <div id="group-filter-btns" class="px-4 py-2 border-b border-pn-border flex flex-wrap gap-2"></div>
                     <div class="p-4">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
-                            <div class="text-sm text-gray-400" id="channel-pagination-info">Showing 0 of 0 channels
+                            <div class="text-sm text-pn-text-dim" id="channel-pagination-info">Showing 0 of 0 channels
                             </div>
                             <div class="flex items-center gap-1">
-                                <button class="px-2 py-1 hover:bg-kptv-gray-light rounded transition-colors"
+                                <button class="btn-ghost btn-sm"
                                     id="first-page" title="First page">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
                                     </svg>
                                 </button>
-                                <button class="px-2 py-1 hover:bg-kptv-gray-light rounded transition-colors"
+                                <button class="btn-ghost btn-sm"
                                     id="prev-page" title="Previous page">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -622,19 +649,19 @@
                                     </svg>
                                 </button>
                                 <select
-                                    class="hidden sm:block bg-kptv-gray-light border border-kptv-border rounded px-2 py-1 text-gray-100 text-sm mx-1 min-w-[80px]"
+                                    class="hidden sm:block bg-pn-input border border-pn-border rounded-pn px-2 py-1 text-pn-text text-sm mx-1 min-w-[80px]"
                                     id="page-selector">
                                     <option>1</option>
                                 </select>
                                 <span class="block sm:hidden px-2 text-sm" id="current-page">1</span>
-                                <button class="px-2 py-1 hover:bg-kptv-gray-light rounded transition-colors"
+                                <button class="btn-ghost btn-sm"
                                     id="next-page" title="Next page">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 5l7 7-7 7"></path>
                                     </svg>
                                 </button>
-                                <button class="px-2 py-1 hover:bg-kptv-gray-light rounded transition-colors"
+                                <button class="btn-ghost btn-sm"
                                     id="last-page" title="Last page">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -655,20 +682,20 @@
 
             <!-- metadata -->
             <div>
-                <div class="bg-kptv-gray rounded border border-kptv-border">
+                <div class="pn-card">
                     <div
-                        class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                        <h3 class="text-lg font-semibold">Local Media Metadata</h3>
+                        class="pn-card-header flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <h3 class="pn-card-title">Local Media Metadata</h3>
                         <div class="flex w-full sm:w-auto gap-2">
                             <select
-                                class="flex-1 sm:flex-initial bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 text-sm"
+                                class="form-input flex-1 sm:flex-initial sm:w-auto"
                                 id="meta-source-filter">
                                 <option value="">All Local Sources</option>
                             </select>
                             <input
-                                class="flex-1 sm:flex-initial bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 text-sm"
+                                class="form-input flex-1 sm:flex-initial sm:w-auto"
                                 type="text" id="meta-search" placeholder="Search title or group...">
-                            <button class="px-3 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                            <button class="btn-primary btn-sm"
                                 id="refresh-meta">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -692,13 +719,13 @@
 
             <!-- logs -->
             <div>
-                <div class="bg-kptv-gray rounded border border-kptv-border">
+                <div class="pn-card">
                     <div
-                        class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                        <h3 class="text-lg font-semibold">Application Logs</h3>
+                        class="pn-card-header flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <h3 class="pn-card-title">Application Logs</h3>
                         <div class="flex w-full sm:w-auto gap-2">
                             <select
-                                class="flex-1 sm:flex-initial bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 text-sm"
+                                class="form-input flex-1 sm:flex-initial sm:w-auto"
                                 id="log-level">
                                 <option value="all">All Levels</option>
                                 <option value="error">Errors</option>
@@ -706,7 +733,7 @@
                                 <option value="info">Info</option>
                                 <option value="debug">Debug</option>
                             </select>
-                            <button class="px-3 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                            <button class="btn-primary btn-sm"
                                 id="refresh-logs">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -715,7 +742,7 @@
                                 </svg>
                             </button>
                             <button
-                                class="px-3 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                                class="btn-ghost btn-sm"
                                 id="clear-logs">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -727,7 +754,7 @@
                     </div>
                     <div class="p-4">
                         <div id="logs-container"
-                            class="h-[500px] overflow-y-auto bg-black/50 p-4 font-mono text-sm rounded border border-kptv-border">
+                            class="h-[500px] overflow-y-auto bg-pn-bg/70 p-4 font-mono text-sm rounded-pn border border-pn-border">
                             <div class="text-center py-8">
                                 <div class="spinner mx-auto"></div>
                                 <div class="mt-2 text-sm">Loading logs...</div>
@@ -739,15 +766,102 @@
         </div>
     </main>
 
+    <!-- bottom nav -->
+    <nav class="app-bottom-nav" aria-label="Sections">
+        <button type="button" class="tab-btn tab-btn-mobile bn-item active" data-tab="0" aria-current="page">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            <span>Dashboard</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item" data-tab="5">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <span>Channels</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item" data-tab="3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+            </svg>
+            <span>Sources</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item" data-tab="4">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>EPGs</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item bn-overflow" data-tab="1">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Settings</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item bn-overflow" data-tab="2">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span>Accounts</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item bn-overflow" data-tab="6">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Metadata</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-item bn-overflow" data-tab="7">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h6"></path>
+            </svg>
+            <span>Logs</span>
+        </button>
+        <button type="button" id="bn-more" class="bn-item bn-more" aria-expanded="false" aria-controls="bn-more-menu" aria-haspopup="true">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+            </svg>
+            <span>More</span>
+        </button>
+    </nav>
+    <div id="bn-more-menu" class="bn-more-menu" hidden>
+        <button type="button" class="tab-btn tab-btn-mobile bn-menu-item" data-tab="1">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Settings</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-menu-item" data-tab="2">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span>Accounts</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-menu-item" data-tab="6">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Metadata</span>
+        </button>
+        <button type="button" class="tab-btn tab-btn-mobile bn-menu-item" data-tab="7">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h6"></path>
+            </svg>
+            <span>Logs</span>
+        </button>
+    </div>
+    <div id="bn-backdrop" class="bn-backdrop" hidden></div>
+
     <!-- MODALS -->
     <!-- source modal -->
     <div id="source-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="source-modal-title">Add Source</h2>
-                <button class="text-gray-400 hover:text-white" id="close-source-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="source-modal-title">Add Source</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-source-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
@@ -757,86 +871,86 @@
             <div class="p-4">
                 <form id="source-form">
                     <input type="hidden" id="source-index" value="">
-                    <div class="border-b border-kptv-border mb-4">
+                    <div class="border-b border-pn-border mb-4">
                         <nav class="flex flex-wrap -mb-px text-sm font-medium">
                             <button type="button"
-                                class="source-tab-btn active px-4 py-3 border-b-2 border-kptv-blue text-kptv-blue"
+                                class="source-tab-btn subtab-btn active"
                                 data-tab="0">Basic Settings</button>
                             <button type="button"
-                                class="source-tab-btn px-4 py-3 border-b-2 border-transparent hover:text-gray-300 hover:border-gray-300"
+                                class="source-tab-btn subtab-btn"
                                 data-tab="1">Content Filtering</button>
                             <button type="button"
-                                class="source-tab-btn px-4 py-3 border-b-2 border-transparent hover:text-gray-300 hover:border-gray-300"
+                                class="source-tab-btn subtab-btn"
                                 data-tab="2">HTTP Headers</button>
                         </nav>
                     </div>
                     <div class="source-tab-content">
                         <div class="active">
                             <div class="mb-4">
-                                <label class="block text-sm font-medium mb-1">Name</label>
+                                <label class="form-label">Name</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="source-name" placeholder="Source Name" required>
                             </div>
                             <div class="mb-4">
-                                <label class="block text-sm font-medium mb-1">URL/XC Domain</label>
+                                <label class="form-label">URL/XC Domain</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="url" id="source-url" placeholder="http://example.com/playlist.m3u8" required>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">XC Username</label>
+                                    <label class="form-label">XC Username</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-username" placeholder="Username...">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">XC Password</label>
+                                    <label class="form-label">XC Password</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-password" placeholder="Password...">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Order</label>
+                                    <label class="form-label">Order</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" id="source-order" min="1" value="1">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Max Connections</label>
+                                    <label class="form-label">Max Connections</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" id="source-max-connections" min="1" value="5">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Max Stream Timeout</label>
+                                    <label class="form-label">Max Stream Timeout</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-max-stream-timeout" placeholder="30s">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Retry Delay</label>
+                                    <label class="form-label">Retry Delay</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-retry-delay" placeholder="5s">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Max Retries</label>
+                                    <label class="form-label">Max Retries</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" id="source-max-retries" min="1" value="3">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Max Failures Before Block</label>
+                                    <label class="form-label">Max Failures Before Block</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" id="source-max-failures" min="1" value="5">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Min Data Size (KB)</label>
+                                    <label class="form-label">Min Data Size (KB)</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="number" id="source-min-data-size" min="1" value="2">
                                 </div>
                             </div>
@@ -844,39 +958,39 @@
                         <div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Live Include Regex</label>
+                                    <label class="form-label">Live Include Regex</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-live-include-regex" placeholder=".*live.*">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Live Exclude Regex</label>
+                                    <label class="form-label">Live Exclude Regex</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-live-exclude-regex" placeholder=".*adult.*">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Series Include Regex</label>
+                                    <label class="form-label">Series Include Regex</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-series-include-regex" placeholder=".*series.*">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Series Exclude Regex</label>
+                                    <label class="form-label">Series Exclude Regex</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-series-exclude-regex" placeholder=".*adult.*">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">VOD Include Regex</label>
+                                    <label class="form-label">VOD Include Regex</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-vod-include-regex" placeholder=".*movie.*">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">VOD Exclude Regex</label>
+                                    <label class="form-label">VOD Exclude Regex</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-vod-exclude-regex" placeholder=".*adult.*">
                                 </div>
                             </div>
@@ -884,21 +998,21 @@
                         <div>
                             <div class="space-y-4">
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">User Agent</label>
+                                    <label class="form-label">User Agent</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-user-agent" placeholder="VLC/3.0.18 LibVLC/3.0.18">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Origin</label>
+                                    <label class="form-label">Origin</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-origin" placeholder="https://example.com">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Referrer</label>
+                                    <label class="form-label">Referrer</label>
                                     <input
-                                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                        class="form-input"
                                         type="text" id="source-referrer" placeholder="https://example.com/player">
                                 </div>
                             </div>
@@ -906,11 +1020,11 @@
                     </div>
                 </form>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-source-btn" type="button">Cancel</button>
-                <button class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                <button class="btn-primary"
                     id="save-source-btn" type="button">Save</button>
             </div>
         </div>
@@ -919,11 +1033,11 @@
     <!-- channel modal -->
     <div id="stream-selector-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="stream-selector-title">Select Stream</h2>
-                <button class="text-gray-400 hover:text-white" id="close-stream-selector-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="stream-selector-title">Select Stream</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-stream-selector-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
@@ -938,9 +1052,9 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-stream-selector-btn" type="button">Cancel</button>
             </div>
         </div>
@@ -948,28 +1062,28 @@
 
     <!-- EPG channel mapping modal -->
     <div id="epg-channel-modal" class="modal">
-        <div class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
-            <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="epg-channel-modal-title">EPG Channel Mapping</h2>
-                <button class="text-gray-400 hover:text-white" id="close-epg-channel-modal">
+        <div class="modal-content pn-card w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
+            <div class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="epg-channel-modal-title">EPG Channel Mapping</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-epg-channel-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
             <div class="p-4">
-                <div id="epg-channel-current" class="mb-4 p-3 bg-kptv-gray-light border border-kptv-border rounded text-sm text-gray-300"></div>
+                <div id="epg-channel-current" class="mb-4 p-3 bg-pn-input border border-pn-border rounded-pn text-sm text-pn-text"></div>
                 <input
-                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue mb-3"
+                    class="w-full bg-pn-input border border-pn-border rounded-pn px-3 py-2 text-pn-text focus:outline-hidden focus:border-pn-accent mb-3"
                     type="text" id="epg-channel-search" placeholder="Search by channel ID, name, or tvg-id...">
                 <div id="epg-channel-results" class="space-y-1 max-h-96 overflow-y-auto"></div>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between">
+            <div class="pn-card-footer justify-between">
                 <button
-                    class="px-4 py-2 bg-red-900 border border-red-700 hover:bg-red-800 rounded transition-colors text-sm"
+                    class="btn-danger btn-sm"
                     id="clear-epg-channel-btn" type="button">Clear Mapping</button>
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-epg-channel-btn" type="button">Cancel</button>
             </div>
         </div>
@@ -977,45 +1091,45 @@
 
     <!-- channel logo modal -->
     <div id="channel-logo-modal" class="modal">
-        <div class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
-            <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="channel-logo-modal-title">Channel Logo</h2>
-                <button class="text-gray-400 hover:text-white" id="close-channel-logo-modal">
+        <div class="modal-content pn-card w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
+            <div class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="channel-logo-modal-title">Channel Logo</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-channel-logo-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
             <div class="p-4">
-                <div class="mb-4 flex items-center gap-3 p-3 bg-kptv-gray-light border border-kptv-border rounded">
-                    <img id="channel-logo-current-img" class="w-16 h-16 object-contain rounded" alt="">
-                    <div class="text-sm text-gray-300" id="channel-logo-current"></div>
+                <div class="mb-4 flex items-center gap-3 p-3 bg-pn-input border border-pn-border rounded-pn">
+                    <img id="channel-logo-current-img" class="w-16 h-16 object-contain rounded-pn" alt="">
+                    <div class="text-sm text-pn-text" id="channel-logo-current"></div>
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1">Paste a logo URL</label>
+                    <label class="form-label">Paste a logo URL</label>
                     <div class="flex gap-2">
                         <input
-                            class="flex-1 bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input flex-1"
                             type="text" id="channel-logo-url" placeholder="https://...">
-                        <button class="px-3 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded text-sm transition-colors"
+                        <button class="btn-primary btn-sm"
                             id="save-channel-logo-url-btn" type="button">Set</button>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1">Upload a logo</label>
+                    <label class="form-label">Upload a logo</label>
                     <div class="flex gap-2">
                         <input
-                            class="flex-1 bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input flex-1"
                             type="file" id="channel-logo-file" accept="image/*">
-                        <button class="px-3 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded text-sm transition-colors"
+                        <button class="btn-primary btn-sm"
                             id="upload-channel-logo-btn" type="button">Upload</button>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <button class="px-3 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded text-sm transition-colors"
+                    <button class="btn-ghost btn-sm"
                         id="pull-channel-logo-epg-btn" type="button">Pull from mapped EPG</button>
                 </div>
 
@@ -1024,12 +1138,12 @@
                     <div id="channel-logo-library" class="grid grid-cols-6 gap-2 max-h-64 overflow-y-auto"></div>
                 </div>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between">
+            <div class="pn-card-footer justify-between">
                 <button
-                    class="px-4 py-2 bg-red-900 border border-red-700 hover:bg-red-800 rounded transition-colors text-sm"
+                    class="btn-danger btn-sm"
                     id="clear-channel-logo-btn" type="button">Clear Logo</button>
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-channel-logo-btn" type="button">Cancel</button>
             </div>
         </div>
@@ -1038,11 +1152,11 @@
     <!-- epg modal -->
     <div id="epg-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="epg-modal-title">Add EPG</h2>
-                <button class="text-gray-400 hover:text-white" id="close-epg-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="epg-modal-title">Add EPG</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-epg-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
@@ -1053,30 +1167,30 @@
                 <form id="epg-form">
                     <input type="hidden" id="epg-index" value="">
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Name</label>
+                        <label class="form-label">Name</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="epg-name" placeholder="EPG Name" required>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">EPG URL</label>
+                        <label class="form-label">EPG URL</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="url" id="epg-url" placeholder="https://example.com/epg.xml" required>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Order</label>
+                        <label class="form-label">Order</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="number" id="epg-order" min="1" value="1">
                     </div>
                 </form>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-epg-btn" type="button">Cancel</button>
-                <button class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                <button class="btn-primary"
                     id="save-epg-btn" type="button">Save</button>
             </div>
         </div>
@@ -1085,11 +1199,11 @@
     <!-- local source modal -->
     <div id="local-source-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="local-source-modal-title">Add Local Source</h2>
-                <button class="text-gray-400 hover:text-white" id="close-local-source-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="local-source-modal-title">Add Local Source</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-local-source-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
@@ -1100,21 +1214,21 @@
                 <form id="local-source-form">
                     <input type="hidden" id="local-source-id" value="">
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Name</label>
+                        <label class="form-label">Name</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="local-source-name" placeholder="Local Source Name" required>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Path</label>
+                        <label class="form-label">Path</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="local-source-path" placeholder="/media/Movies" required>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Media Type</label>
+                        <label class="form-label">Media Type</label>
                         <select
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             id="local-source-media-type">
                             <option value="movies">Movies</option>
                             <option value="shows">Shows</option>
@@ -1122,27 +1236,27 @@
                         </select>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Group Prefix</label>
+                        <label class="form-label">Group Prefix</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="local-source-group-prefix" placeholder="Local">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Include Regex</label>
+                        <label class="form-label">Include Regex</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="local-source-inc-regex" placeholder="Leave blank to include everything">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Exclude Regex</label>
+                        <label class="form-label">Exclude Regex</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="local-source-exc-regex" placeholder="Leave blank to exclude nothing">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Order</label>
+                        <label class="form-label">Order</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="number" id="local-source-order" min="1" value="1">
                     </div>
                     <div class="mb-4 flex items-center gap-2">
@@ -1151,11 +1265,11 @@
                     </div>
                 </form>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-local-source-btn" type="button">Cancel</button>
-                <button class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                <button class="btn-primary"
                     id="save-local-source-btn" type="button">Save</button>
             </div>
         </div>
@@ -1164,11 +1278,11 @@
     <!-- sd account modal -->
     <div id="sd-account-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="sd-account-modal-title">Add Schedules Direct Account</h2>
-                <button class="text-gray-400 hover:text-white" id="close-sd-account-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="sd-account-modal-title">Add Schedules Direct Account</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-sd-account-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M6 18L18 6M6 6l12 12"></path>
@@ -1180,26 +1294,26 @@
                 <div id="sd-step-1">
                     <input type="hidden" id="sd-account-index" value="">
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Account Name</label>
+                        <label class="form-label">Account Name</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="sd-account-name" placeholder="My SD Account">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Username</label>
+                        <label class="form-label">Username</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="sd-account-username" placeholder="Schedules Direct username">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Password</label>
+                        <label class="form-label">Password</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="password" id="sd-account-password" placeholder="Schedules Direct password">
                     </div>
-                    <div id="sd-discover-error" class="hidden bg-red-900/20 border border-red-600 text-red-100 px-3 py-2 rounded text-sm mb-4"></div>
+                    <div id="sd-discover-error" class="hidden bg-pn-danger-dim border border-pn-danger-soft text-pn-text px-3 py-2 rounded-pn text-sm mb-4"></div>
                     <button
-                        class="w-full px-4 py-2 bg-green-700 hover:bg-green-600 rounded transition-colors flex items-center justify-center space-x-2"
+                        class="btn-secondary w-full justify-center"
                         id="sd-discover-btn">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1214,16 +1328,16 @@
                         <div class="flex items-center justify-between mb-2">
                             <label class="block text-sm font-medium">Available Lineups</label>
                             <div class="flex gap-2">
-                                <button class="text-xs text-kptv-blue hover:text-kptv-blue-light" id="sd-select-all">All</button>
-                                <span class="text-gray-500">|</span>
-                                <button class="text-xs text-kptv-blue hover:text-kptv-blue-light" id="sd-select-none">None</button>
+                                <button class="text-xs text-pn-accent hover:text-pn-lime" id="sd-select-all">All</button>
+                                <span class="text-pn-text-dim">|</span>
+                                <button class="text-xs text-pn-accent hover:text-pn-lime" id="sd-select-none">None</button>
                             </div>
                         </div>
-                        <div id="sd-lineups-list" class="bg-kptv-gray-light border border-kptv-border rounded p-2 max-h-64 overflow-y-auto space-y-1"></div>
+                        <div id="sd-lineups-list" class="bg-pn-input border border-pn-border rounded-pn p-2 max-h-64 overflow-y-auto space-y-1"></div>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Days to Fetch</label>
-                        <select class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                        <label class="form-label">Days to Fetch</label>
+                        <select class="form-input"
                             id="sd-days-to-fetch">
                             <option value="3">3 days</option>
                             <option value="5">5 days</option>
@@ -1237,7 +1351,7 @@
                         <span>Enable this account</span>
                     </label>
                     <button
-                        class="text-sm text-gray-400 hover:text-white mb-2 flex items-center gap-1"
+                        class="text-sm text-pn-text-dim hover:text-pn-white mb-2 flex items-center gap-1"
                         id="sd-back-btn">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -1246,12 +1360,12 @@
                     </button>
                 </div>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-sd-account-btn" type="button">Cancel</button>
                 <button
-                    class="hidden px-4 py-2 bg-green-700 hover:bg-green-600 rounded transition-colors"
+                    class="btn-secondary hidden"
                     id="save-sd-account-btn" type="button">Save Account</button>
             </div>
         </div>
@@ -1260,11 +1374,11 @@
     <!-- xc modal -->
     <div id="xc-account-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="xc-account-modal-title">Add XC Account</h2>
-                <button class="text-gray-400 hover:text-white" id="close-xc-account-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="xc-account-modal-title">Add XC Account</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-xc-account-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M6 18L18 6M6 6l12 12"></path>
@@ -1275,26 +1389,26 @@
                 <form id="xc-account-form">
                     <input type="hidden" id="xc-account-index" value="">
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Account Name</label>
+                        <label class="form-label">Account Name</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="xc-account-name" placeholder="My XC Account" required>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Username</label>
+                            <label class="form-label">Username</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="xc-account-username" placeholder="username" required>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Password</label>
+                            <label class="form-label">Password</label>
                             <div class="relative">
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 pr-10 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="w-full bg-pn-input border border-pn-border rounded-pn px-3 py-2 pr-10 text-pn-text focus:outline-hidden focus:border-pn-accent"
                                     type="password" id="xc-account-password" placeholder="password" required>
                                 <button type="button"
-                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-pn-text-dim hover:text-pn-white transition-colors"
                                     title="Generate password"
                                     onclick="document.getElementById('xc-account-password').value = generatePassword()">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1307,9 +1421,9 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Max Connections</label>
+                        <label class="form-label">Max Connections</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="number" id="xc-account-max-connections" min="1" value="10">
                     </div>
                     <div class="mb-4">
@@ -1331,11 +1445,11 @@
                     </div>
                 </form>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-xc-account-btn" type="button">Cancel</button>
-                <button class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                <button class="btn-primary"
                     id="save-xc-account-btn" type="button">Save</button>
             </div>
         </div>
@@ -1344,11 +1458,11 @@
     <!-- token modal -->
     <div id="token-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-lg max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="token-modal-title">Add API Token</h2>
-                <button class="text-gray-400 hover:text-white" id="close-token-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="token-modal-title">Add API Token</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-token-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -1356,9 +1470,9 @@
             </div>
             <div class="p-4">
                 <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1">Token Name</label>
+                    <label class="form-label">Token Name</label>
                     <input
-                        class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                        class="form-input"
                         type="text" id="token-name" placeholder="e.g. Emby Integration">
                 </div>
                 <div class="mb-4">
@@ -1403,11 +1517,11 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-token-btn" type="button">Cancel</button>
-                <button class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                <button class="btn-primary"
                     id="save-token-btn" type="button">Save</button>
             </div>
         </div>
@@ -1416,23 +1530,23 @@
     <!-- token reveal modal -->
     <div id="token-reveal-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-lg m-4">
+            class="modal-content pn-card w-full max-w-lg m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold">Your New API Token</h2>
-                <button class="text-gray-400 hover:text-white" id="close-token-reveal-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title">Your New API Token</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-token-reveal-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
             <div class="p-4">
-                <div class="bg-red-900/20 border border-red-600 text-red-100 px-4 py-3 rounded mb-4 text-sm">
+                <div class="bg-pn-danger-dim border border-pn-danger-soft text-pn-text px-4 py-3 rounded-pn mb-4 text-sm">
                     Copy this token now. It will never be shown again.
                 </div>
-                <div class="bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 font-mono text-sm break-all" id="raw-token-value"></div>
+                <div class="bg-pn-input border border-pn-border rounded-pn px-3 py-2 font-mono text-sm break-all" id="raw-token-value"></div>
                 <button
-                    class="mt-3 w-full px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors flex items-center justify-center space-x-2"
+                    class="btn-primary mt-3 w-full justify-center"
                     onclick="copyToClipboard(document.getElementById('raw-token-value').textContent, 'Token copied to clipboard')">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
@@ -1440,9 +1554,9 @@
                     <span>Copy Token</span>
                 </button>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                    class="btn-primary"
                     id="close-token-reveal-btn" type="button">Done</button>
             </div>
         </div>
@@ -1451,11 +1565,11 @@
     <!-- meta data modal -->
     <div id="meta-modal" class="modal">
         <div
-            class="modal-content bg-kptv-gray rounded border border-kptv-border w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
+            class="modal-content pn-card w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
             <div
-                class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-between items-center sticky top-0">
-                <h2 class="text-xl font-semibold" id="meta-modal-title">Edit Metadata</h2>
-                <button class="text-gray-400 hover:text-white" id="close-meta-modal">
+                class="pn-card-header justify-between sticky top-0 z-10 bg-pn-card-alt">
+                <h2 class="pn-card-title" id="meta-modal-title">Edit Metadata</h2>
+                <button class="text-pn-text-dim hover:text-pn-white" id="close-meta-modal">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
@@ -1466,68 +1580,68 @@
                 <form id="meta-form">
                     <input type="hidden" id="meta-hash" value="">
                     <div class="mb-4">
-                        <div class="text-sm text-gray-400">Path</div>
+                        <div class="text-sm text-pn-text-dim">Path</div>
                         <div class="text-sm text-truncate" id="meta-path"></div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Title</label>
+                            <label class="form-label">Title</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-title">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Sort Title</label>
+                            <label class="form-label">Sort Title</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-sort-title">
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Tagline</label>
+                        <label class="form-label">Tagline</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="meta-tagline">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Plot</label>
+                        <label class="form-label">Plot</label>
                         <textarea rows="4"
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             id="meta-plot"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Year</label>
+                            <label class="form-label">Year</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-year">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Premiered</label>
+                            <label class="form-label">Premiered</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-premiered" placeholder="YYYY-MM-DD">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Rating</label>
+                            <label class="form-label">Rating</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="number" step="0.1" min="0" max="10" id="meta-rating">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">Genres</label>
+                            <label class="form-label">Genres</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-genres" placeholder="Comma separated">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">Tags</label>
+                            <label class="form-label">Tags</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-tags" placeholder="Comma separated">
                         </div>
                     </div>
@@ -1535,49 +1649,49 @@
                     <div id="meta-video-fields">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                             <div>
-                                <label class="block text-sm font-medium mb-1">MPAA</label>
+                                <label class="form-label">MPAA</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-mpaa">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Country</label>
+                                <label class="form-label">Country</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-country">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Critic Rating</label>
+                                <label class="form-label">Critic Rating</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="number" min="0" max="100" id="meta-critic-rating">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label class="block text-sm font-medium mb-1">Directors</label>
+                                <label class="form-label">Directors</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-directors" placeholder="Comma separated">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Writers</label>
+                                <label class="form-label">Writers</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-writers" placeholder="Comma separated">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label class="block text-sm font-medium mb-1">Studios</label>
+                                <label class="form-label">Studios</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-studios" placeholder="Comma separated">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Cast</label>
+                                <label class="form-label">Cast</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-cast" placeholder="Name as Role, comma separated">
                             </div>
                         </div>
@@ -1585,9 +1699,9 @@
 
                     <div id="meta-movie-fields">
                         <div class="mb-4">
-                            <label class="block text-sm font-medium mb-1">Collection</label>
+                            <label class="form-label">Collection</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-collection">
                         </div>
                     </div>
@@ -1595,28 +1709,28 @@
                     <div id="meta-show-fields">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                             <div>
-                                <label class="block text-sm font-medium mb-1">Series</label>
+                                <label class="form-label">Series</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-series">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Season</label>
+                                <label class="form-label">Season</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="number" min="0" id="meta-season">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Episode</label>
+                                <label class="form-label">Episode</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="number" min="0" id="meta-episode">
                             </div>
                         </div>
                         <div class="mb-4">
-                            <label class="block text-sm font-medium mb-1">Episode Title</label>
+                            <label class="form-label">Episode Title</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-episode-title">
                         </div>
                     </div>
@@ -1624,88 +1738,88 @@
                     <div id="meta-music-fields">
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
                             <div class="sm:col-span-2">
-                                <label class="block text-sm font-medium mb-1">Artist</label>
+                                <label class="form-label">Artist</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-artist">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="block text-sm font-medium mb-1">Album</label>
+                                <label class="form-label">Album</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="text" id="meta-album">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Disc</label>
+                                <label class="form-label">Disc</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="number" min="0" id="meta-disc">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-1">Track</label>
+                                <label class="form-label">Track</label>
                                 <input
-                                    class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                    class="form-input"
                                     type="number" min="0" id="meta-track">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Poster</label>
+                        <label class="form-label">Poster</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="meta-poster" placeholder="Absolute path or https:// URL">
                         <div class="mt-2" id="meta-poster-preview"></div>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Fanart</label>
+                        <label class="form-label">Fanart</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" id="meta-fanart" placeholder="Absolute path or https:// URL">
                         <div class="mt-2" id="meta-fanart-preview"></div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">IMDB ID</label>
+                            <label class="form-label">IMDB ID</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-imdb-id">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">TMDB ID</label>
+                            <label class="form-label">TMDB ID</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-tmdb-id">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">TVDB ID</label>
+                            <label class="form-label">TVDB ID</label>
                             <input
-                                class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                                class="form-input"
                                 type="text" id="meta-tvdb-id">
                         </div>
                     </div>
                 </form>
             </div>
-            <div class="border-t border-kptv-border bg-kptv-gray-light px-4 py-3 flex justify-end gap-2">
+            <div class="pn-card-footer justify-end">
                 <button
-                    class="px-4 py-2 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded transition-colors"
+                    class="btn-ghost"
                     id="cancel-meta-btn" type="button">Cancel</button>
-                <button class="px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors"
+                <button class="btn-primary"
                     id="save-meta-btn" type="button">Save</button>
             </div>
         </div>
     </div>
 
     <!-- FOOTER -->
-    <footer class="mt-8 border-t border-kptv-border py-6">
+    <footer class="mt-8 border-t border-pn-border py-6">
         <div class="container mx-auto px-4 text-center">
-            <p class="text-gray-400 text-sm">
+            <p class="text-pn-text-dim text-sm">
                 Copyright &copy; <span id="footer-year"></span> <a href="https://kevinpirnie.com" target="_blank"
-                    class="text-kptv-blue hover:text-kptv-blue-light">Kevin C. Pirnie</a> Licensed under MIT License.
+                    class="text-pn-accent hover:text-pn-lime">Kevin C. Pirnie</a> Licensed under MIT License.
                 All Rights Reserved<br>
                 <small class="text-xs">Visit <a href="https://github.com/kpirnie/kptv-proxy" target="_blank"
-                        class="text-kptv-blue hover:text-kptv-blue-light">GitHub</a> for updates</small>
+                        class="text-pn-accent hover:text-pn-lime">GitHub</a> for updates</small>
             </p>
         </div>
         <a href="#" class="in-totop" id="scroll-to-top">

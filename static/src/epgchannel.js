@@ -73,9 +73,9 @@ async function showEPGChannelModal(channelName) {
 function renderCurrentEPGMapping(mapping) {
     const el = document.getElementById('epg-channel-current');
     if (mapping.epg_id) {
-        el.innerHTML = `Current mapping: <span class="text-white font-semibold"></span> <span class="text-gray-500"></span><div class="text-xs text-gray-400 mt-1 epg-now hidden">Now: <span class="epg-now-title"></span></div>`;
-        el.querySelector('.text-white').textContent = mapping.epg_name;
-        el.querySelector('.text-gray-500').textContent = `(${mapping.epg_id})`;
+        el.innerHTML = `Current mapping: <span class="epg-current-name text-pn-white font-semibold"></span> <span class="epg-current-id text-pn-text-dim"></span><div class="text-xs text-pn-text-dim mt-1 epg-now hidden">Now: <span class="epg-now-title"></span></div>`;
+        el.querySelector('.epg-current-name').textContent = mapping.epg_name;
+        el.querySelector('.epg-current-id').textContent = `(${mapping.epg_id})`;
         if (mapping.now) {
             el.querySelector('.epg-now-title').textContent = mapping.now;
             el.querySelector('.epg-now').classList.remove('hidden');
@@ -109,13 +109,13 @@ async function runEPGChannelSearch() {
         return;
     }
 
-    resultsEl.innerHTML = '<div class="text-sm text-gray-500">Searching...</div>';
+    resultsEl.innerHTML = '<div class="text-sm text-pn-text-dim">Searching...</div>';
 
     try {
         const results = await apiCall(`/api/epg/search?q=${encodeURIComponent(q)}`);
         renderEPGSearchResults(results);
     } catch (error) {
-        resultsEl.innerHTML = '<div class="text-sm text-red-400">Search failed</div>';
+        resultsEl.innerHTML = '<div class="text-sm text-pn-danger">Search failed</div>';
     }
 }
 
@@ -128,20 +128,20 @@ function renderEPGSearchResults(results) {
     const el = document.getElementById('epg-channel-results');
 
     if (!results || results.length === 0) {
-        el.innerHTML = '<div class="text-sm text-gray-500">No results found</div>';
+        el.innerHTML = '<div class="text-sm text-pn-text-dim">No results found</div>';
         return;
     }
 
     el.innerHTML = results.map((ch, i) => {
         const names = (ch.DisplayNames || []).join(', ');
         return `
-            <div class="flex justify-between items-center px-3 py-2 bg-kptv-gray-light border border-kptv-border rounded hover:border-kptv-blue cursor-pointer transition-colors epg-result-row"
+            <div class="flex justify-between items-center px-3 py-2 bg-pn-input border border-pn-border rounded-pn hover:border-pn-accent cursor-pointer transition-colors epg-result-row"
                 data-epg-index="${i}">
                 <div>
-                    <div class="text-sm font-semibold text-white">${escapeHtml(ch.ID)}</div>
-                    <div class="text-xs text-gray-400">${escapeHtml(names)}</div>
+                    <div class="text-sm font-semibold text-pn-white">${escapeHtml(ch.ID)}</div>
+                    <div class="text-xs text-pn-text-dim">${escapeHtml(names)}</div>
                 </div>
-                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-pn-text-dim" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
             </div>

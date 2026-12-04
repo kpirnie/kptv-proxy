@@ -11,7 +11,7 @@ async function loadSDAccounts() {
         renderSDAccounts(accounts || []);
     } catch (error) {
         document.getElementById('sd-accounts-container').innerHTML =
-            '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">Failed to load SD accounts</div>';
+            '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">Failed to load SD accounts</div>';
     }
 }
 
@@ -24,37 +24,37 @@ function renderSDAccounts(accounts) {
     const container = document.getElementById('sd-accounts-container');
 
     if (!accounts || accounts.length === 0) {
-        container.innerHTML = '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No Schedules Direct accounts configured</div>';
+        container.innerHTML = '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No Schedules Direct accounts configured</div>';
         return;
     }
 
     container.innerHTML = accounts.map((account, index) => `
-        <div class="source-item bg-gradient-to-br from-green-900/30 to-kptv-gray border-green-800">
+        <div class="source-item bg-linear-to-br from-pn-success-dim to-pn-card border-pn-success-soft">
             <div class="flex justify-between items-center mb-2">
                 <div class="flex-1">
                     <h4 class="text-lg font-semibold mb-1">${escapeHtml(account.name)}</h4>
-                    <div class="text-gray-400 text-sm">Username: ${escapeHtml(account.username)}</div>
-                    <div class="text-gray-400 text-sm">
+                    <div class="text-pn-text-dim text-sm">Username: ${escapeHtml(account.username)}</div>
+                    <div class="text-pn-text-dim text-sm">
                         Lineups: ${account.selectedLineups && account.selectedLineups.length > 0
             ? account.selectedLineups.length + ' selected'
             : 'All'}
                     </div>
                 </div>
                 <div class="flex items-center gap-2 ml-4">
-                    <span class="px-2 py-0.5 ${account.enabled ? 'bg-green-700' : 'bg-gray-600'} text-white text-xs rounded">
+                    <span class="chip ${account.enabled ? 'chip-success' : 'chip-muted'}">
                         ${account.enabled ? 'Enabled' : 'Disabled'}
                     </span>
                 </div>
             </div>
-            <div class="mt-4 pt-4 border-t border-kptv-border flex gap-2">
-                <button title="Edit" class="px-3 py-1 bg-kptv-blue hover:bg-kptv-blue-light rounded text-sm transition-colors flex items-center space-x-1"
+            <div class="mt-4 pt-4 border-t border-pn-border flex gap-2">
+                <button title="Edit" class="btn-primary btn-sm"
                     onclick="editSDAccount(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                     </svg>
                 </button>
-                <button title="Delete" class="px-3 py-1 bg-red-700 hover:bg-red-600 rounded text-sm transition-colors flex items-center space-x-1"
+                <button title="Delete" class="btn-danger btn-sm"
                     onclick="deleteSDAccount(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -154,22 +154,22 @@ function renderLineupCheckboxes(lineups, selectedIDs = []) {
     const container = document.getElementById('sd-lineups-list');
 
     if (!lineups || lineups.length === 0) {
-        container.innerHTML = '<div class="text-gray-400 text-sm p-2">No lineups found on this account.</div>';
+        container.innerHTML = '<div class="text-pn-text-dim text-sm p-2">No lineups found on this account.</div>';
         return;
     }
 
     const selectedSet = new Set(selectedIDs);
 
     container.innerHTML = lineups.map(lineup => `
-        <label class="flex items-start gap-2 p-2 hover:bg-kptv-gray rounded cursor-pointer">
+        <label class="flex items-start gap-2 p-2 hover:bg-pn-card-alt rounded-pn cursor-pointer">
             <input type="checkbox"
                 class="mt-0.5 sd-lineup-checkbox"
                 value="${escapeHtml(lineup.lineup || lineup.lineupID)}"
                 ${selectedSet.size === 0 || selectedSet.has(lineup.lineup || lineup.lineupID) ? 'checked' : ''}>
             <div class="flex-1">
                 <div class="text-sm font-medium">${escapeHtml(lineup.name)}</div>
-                ${lineup.transport ? `<div class="text-xs text-gray-400">${escapeHtml(lineup.transport)}</div>` : ''}
-                <div class="text-xs text-gray-500">${escapeHtml(lineup.lineup || lineup.lineupID)}</div>
+                ${lineup.transport ? `<div class="text-xs text-pn-text-dim">${escapeHtml(lineup.transport)}</div>` : ''}
+                <div class="text-xs text-pn-text-dim">${escapeHtml(lineup.lineup || lineup.lineupID)}</div>
             </div>
         </label>
     `).join('');

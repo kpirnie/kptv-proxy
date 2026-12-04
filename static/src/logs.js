@@ -10,7 +10,7 @@ async function loadLogs() {
         renderLogs(logs);
     } catch (error) {
         document.getElementById('logs-container').innerHTML =
-            '<div class="bg-red-900/20 border border-red-600 text-red-100 px-4 py-3 rounded">Failed to load logs</div>';
+            '<div class="bg-pn-danger-dim border border-pn-danger-soft text-pn-text px-4 py-3 rounded-pn">Failed to load logs</div>';
     }
 }
 
@@ -24,13 +24,13 @@ function renderLogs(logs) {
     const container = document.getElementById('logs-container');
 
     if (logs.length === 0) {
-        container.innerHTML = '<div class="text-center text-gray-400">No logs available</div>';
+        container.innerHTML = '<div class="text-center text-pn-text-dim">No logs available</div>';
         return;
     }
 
     container.innerHTML = logs.map(log => `
         <div class="log-entry log-${log.level}">
-            <span class="text-gray-500 text-xs">${log.timestamp}</span>
+            <span class="text-pn-text-dim text-xs">${log.timestamp}</span>
             [${log.level.toUpperCase()}] ${escapeHtml(log.message)}
         </div>
     `).join('');

@@ -10,7 +10,7 @@ async function loadTokens() {
         renderTokens(tokens, permissions);
     } catch (error) {
         document.getElementById('tokens-container').innerHTML =
-            '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">Failed to load API tokens</div>';
+            '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">Failed to load API tokens</div>';
     }
 }
 
@@ -23,7 +23,7 @@ function renderTokens(tokens, permissions) {
     const container = document.getElementById('tokens-container');
 
     if (!tokens || tokens.length === 0) {
-        container.innerHTML = '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No API tokens configured</div>';
+        container.innerHTML = '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No API tokens configured</div>';
         return;
     }
 
@@ -32,13 +32,13 @@ function renderTokens(tokens, permissions) {
             <div class="flex justify-between items-center mb-3">
                 <div class="flex-1">
                     <h4 class="text-lg font-semibold mb-1">${escapeHtml(token.name)}</h4>
-                    <div class="text-gray-400 text-sm">Permissions: ${getPermissionLabels(token.permissions, permissions)}</div>
-                    ${token.legacy ? '<div class="mt-2 bg-orange-900/20 border border-orange-600 text-orange-100 px-3 py-2 rounded text-sm">Legacy token — no longer accepted. Delete it and generate a replacement.</div>' : ''}
+                    <div class="text-pn-text-dim text-sm">Permissions: ${getPermissionLabels(token.permissions, permissions)}</div>
+                    ${token.legacy ? '<div class="mt-2 bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-3 py-2 rounded-pn text-sm">Legacy token — no longer accepted. Delete it and generate a replacement.</div>' : ''}
                     
                 </div>
             </div>
-            <div class="mt-4 pt-4 border-t border-kptv-border flex gap-2">
-                <button title="Delete" class="px-3 py-1 bg-red-700 hover:bg-red-600 rounded text-sm transition-colors flex items-center space-x-1"
+            <div class="mt-4 pt-4 border-t border-pn-border flex gap-2">
+                <button title="Delete" class="btn-danger btn-sm"
                     onclick="deleteToken(${token.id})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>

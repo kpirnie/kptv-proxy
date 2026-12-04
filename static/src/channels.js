@@ -10,7 +10,7 @@ async function loadActiveChannels() {
     renderActiveChannels(channels);
   } catch (error) {
     document.getElementById("active-channels-list").innerHTML =
-      '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No active channels or failed to load</div>';
+      '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No active channels or failed to load</div>';
   }
 }
 
@@ -25,7 +25,7 @@ function renderActiveChannels(channels) {
 
   if (channels.length === 0) {
     container.innerHTML =
-      '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No active channels</div>';
+      '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No active channels</div>';
     return;
   }
 
@@ -38,41 +38,41 @@ function renderActiveChannels(channels) {
                 <div class="flex items-center flex-1">
                     <img src="${escapeAttr(channel.logoURL || "https://cdn.kevp.us/tv/kptv-icon.png")}"
                         alt="${escapeAttr(channel.name)}"
-                        class="w-12 h-12 object-cover rounded mr-3"
+                        class="w-12 h-12 object-cover rounded-pn mr-3"
                         onerror="this.src='https://cdn.kevp.us/tv/kptv-icon.png'">
                     <div class="flex-1">
                         <div class="font-semibold">
                             ${escapeHtml(channel.name)}
-                            ${epgReady && hasEPGMapping(channel.name) ? `<span class="inline-block w-2 h-2 rounded-full bg-green-500 ml-1" title="EPG Mapped"></span>` : ""}
+                            ${epgReady && hasEPGMapping(channel.name) ? `<span class="inline-block w-2 h-2 rounded-full bg-pn-success ml-1" title="EPG Mapped"></span>` : ""}
                         </div>
-                        <div class="text-sm text-gray-400">
+                        <div class="text-sm text-pn-text-dim">
                             <span class="connection-dot status-active"></span>
                             ${channel.clients || 0} client(s) connected
                         </div>
-                        ${epgReady && channel.now ? `<div class="text-xs text-gray-400 mt-1">Now: ${escapeHtml(channel.now)}</div>` : ""}
+                        ${epgReady && channel.now ? `<div class="text-xs text-pn-text-dim mt-1">Now: ${escapeHtml(channel.now)}</div>` : ""}
                         <div class="mt-2 flex flex-wrap gap-1" id="stats-${safeId}">
-                            <span class="text-xs text-gray-400">Loading stats...</span>
+                            <span class="text-xs text-pn-text-dim">Loading stats...</span>
                         </div>
                     </div>
                 </div>
                 <div class="text-right text-sm ml-4">
-                    <div class="text-gray-400">Bytes: ${formatBytes(channel.bytesTransferred || 0)}</div>
-                    <div class="text-gray-400">Source: ${channel.currentSource || "Unknown"}</div>
+                    <div class="text-pn-text-dim">Bytes: ${formatBytes(channel.bytesTransferred || 0)}</div>
+                    <div class="text-pn-text-dim">Source: ${channel.currentSource || "Unknown"}</div>
                     <div class="flex gap-2 mt-2">
-                        <button title="Streams" class="px-3 py-1 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded text-xs transition-colors flex items-center space-x-1"
+                        <button title="Streams" class="btn-ghost btn-sm"
                             data-action="streams" data-channel="${escapeAttr(channel.name)}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
                         </button>
-                        <button title="EPG" class="px-3 py-1 bg-kptv-gray-light border border-kptv-border rounded text-xs transition-colors flex items-center space-x-1 ${epgReady ? "hover:bg-kptv-border" : "opacity-50 cursor-not-allowed"}"
+                        <button title="EPG" class="btn-ghost btn-sm ${epgReady ? "" : "opacity-50 cursor-not-allowed"}"
                             ${epgReady ? `data-action="epg" data-channel="${escapeAttr(channel.name)}"` : "disabled"}>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                             </svg>
                         </button>
-                        <button title="Logo" class="px-3 py-1 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded text-xs transition-colors flex items-center space-x-1"
+                        <button title="Logo" class="btn-ghost btn-sm"
                             data-action="logo" data-channel="${escapeAttr(channel.name)}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -193,7 +193,7 @@ async function loadAllChannels() {
     return allChannels;
   } catch (error) {
     document.getElementById("all-channels-list").innerHTML =
-      '<div class="bg-red-900/20 border border-red-600 text-red-100 px-4 py-3 rounded">Failed to load channels</div>';
+      '<div class="bg-pn-danger-dim border border-pn-danger-soft text-pn-text px-4 py-3 rounded-pn">Failed to load channels</div>';
     throw error;
   }
 }
@@ -209,7 +209,7 @@ function renderAllChannels(channels) {
 
   if (channels.length === 0) {
     container.innerHTML =
-      '<div class="bg-orange-900/20 border border-orange-600 text-orange-100 px-4 py-3 rounded">No channels found</div>';
+      '<div class="bg-pn-warning-dim border border-pn-warning-soft text-pn-text px-4 py-3 rounded-pn">No channels found</div>';
     return;
   }
 
@@ -224,14 +224,14 @@ function renderAllChannels(channels) {
                 <div class="flex items-center flex-1">
                     <img src="${channel.logoURL || "https://cdn.kevp.us/tv/kptv-icon.png"}"
                         alt="${escapeHtml(channel.name)}"
-                        class="w-12 h-12 object-cover rounded mr-3"
+                        class="w-12 h-12 object-cover rounded-pn mr-3"
                         onerror="this.src='https://cdn.kevp.us/tv/kptv-icon.png'">
                     <div class="flex-1">
                         <div class="font-semibold">
                             ${escapeHtml(channel.name)}
-                            ${epgReady && hasEPGMapping(channel.name) ? `<span class="inline-block w-2 h-2 rounded-full bg-green-500 ml-1" title="EPG Mapped"></span>` : ""}
+                            ${epgReady && hasEPGMapping(channel.name) ? `<span class="inline-block w-2 h-2 rounded-full bg-pn-success ml-1" title="EPG Mapped"></span>` : ""}
                         </div>
-                        <div class="text-sm text-gray-400">
+                        <div class="text-sm text-pn-text-dim">
                             Group: ${escapeHtml(channel.group || "Uncategorized")} |
                             Sources: ${channel.sources || 0} |
                             Status: ${channel.active ? `Active (${channel.clients} clients)` : "Inactive"}
@@ -239,7 +239,7 @@ function renderAllChannels(channels) {
                         ${channel.active
         ? `
                         <div class="mt-2 flex flex-wrap gap-1" id="stats-all-${safeId}">
-                            <span class="text-xs text-gray-400">Loading stats...</span>
+                            <span class="text-xs text-pn-text-dim">Loading stats...</span>
                         </div>
                         `
         : ""
@@ -249,20 +249,20 @@ function renderAllChannels(channels) {
                 <div class="flex items-center ml-4">
                     <span class="status-indicator ${channel.active ? "status-active" : "status-error"}"></span>
                     <div class="flex gap-2 mt-2">
-                        <button title="Streams" class="px-3 py-1 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded text-xs transition-colors flex items-center space-x-1"
+                        <button title="Streams" class="btn-ghost btn-sm"
                             data-action="streams" data-channel="${escapeAttr(channel.name)}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
                         </button>
-                        <button title="EPG" class="px-3 py-1 bg-kptv-gray-light border border-kptv-border rounded text-xs transition-colors flex items-center space-x-1 ${epgReady ? "hover:bg-kptv-border" : "opacity-50 cursor-not-allowed"}"
+                        <button title="EPG" class="btn-ghost btn-sm ${epgReady ? "" : "opacity-50 cursor-not-allowed"}"
                             ${epgReady ? `data-action="epg" data-channel="${escapeAttr(channel.name)}"` : "disabled"}>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                             </svg>
                         </button>
-                        <button title="Logo" class="px-3 py-1 bg-kptv-gray-light border border-kptv-border hover:bg-kptv-border rounded text-xs transition-colors flex items-center space-x-1"
+                        <button title="Logo" class="btn-ghost btn-sm"
                             data-action="logo" data-channel="${escapeAttr(channel.name)}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -494,13 +494,13 @@ function renderGroupFilterButtons() {
     setGroupFilterCookie("");
   }
 
-  const allBtn = `<button class="group-filter-btn px-3 py-1 rounded text-xs border transition-colors ${!activeGroupFilter ? "bg-kptv-blue border-kptv-blue text-white" : "bg-kptv-gray-light border-kptv-border hover:border-kptv-blue"}"
+  const allBtn = `<button class="group-filter-btn ${!activeGroupFilter ? "active" : ""}"
         data-group="">All</button>`;
 
   const groupBtns = channelGroups
     .map(
       (g) => `
-        <button class="group-filter-btn px-3 py-1 rounded text-xs border transition-colors ${activeGroupFilter === g.name ? "bg-kptv-blue border-kptv-blue text-white" : "bg-kptv-gray-light border-kptv-border hover:border-kptv-blue"}"
+        <button class="group-filter-btn ${activeGroupFilter === g.name ? "active" : ""}"
             data-group="${escapeAttr(g.name)}">${escapeHtml(g.name)}</button>
     `,
     )
@@ -518,11 +518,7 @@ function renderGroupFilterButtons() {
     // update active state
     container.querySelectorAll(".group-filter-btn").forEach((b) => {
       const isActive = (b.dataset.group || null) === activeGroupFilter;
-      b.classList.toggle("bg-kptv-blue", isActive);
-      b.classList.toggle("border-kptv-blue", isActive);
-      b.classList.toggle("text-white", isActive);
-      b.classList.toggle("bg-kptv-gray-light", !isActive);
-      b.classList.toggle("border-kptv-border", !isActive);
+      b.classList.toggle("active", isActive);
     });
   };
 }

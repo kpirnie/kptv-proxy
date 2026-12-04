@@ -7,28 +7,29 @@
     <link rel="stylesheet" href="/static/admin.css">
     <link rel="icon" type="image/png" href="https://cdn.kevp.us/tv/kptv-icon.png" />
 </head>
-<body class="bg-kptv-darker text-gray-100 min-h-screen flex items-center justify-center">
+<body class="auth-body text-pn-text min-h-screen flex items-center justify-center">
     <div class="w-full max-w-lg p-6">
-        <div class="flex justify-center mb-8">
-            <img src="https://cdn.kevp.us/tv/kptv-icon.svg" alt="KPTV" class="h-32 w-32">
+        <div class="auth-brand mb-8">
+            <img src="/static/img/kptv-logo.webp" alt="KPTV" class="brand-logo">
+            <span class="brand-product">Proxy</span>
         </div>
-        <div class="bg-kptv-gray rounded border border-kptv-border">
-            <div class="border-b border-kptv-border bg-kptv-gray-light px-4 py-3">
-                <h2 class="text-xl font-semibold text-center">Sign In</h2>
+        <div class="pn-card">
+            <div class="pn-card-header justify-center">
+                <h2 class="pn-card-title text-sm">Sign In</h2>
             </div>
             <div class="p-6">
-                <div id="error-box" class="hidden bg-red-900/20 border border-red-600 text-red-100 px-4 py-3 rounded mb-4"></div>
+                <div id="error-box" class="hidden bg-pn-danger-dim border border-pn-danger-soft text-pn-text px-4 py-3 rounded-pn mb-4"></div>
                 <form method="POST" action="/login">
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Username/Email</label>
+                        <label class="form-label">Username/Email</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="text" name="identifier" required autofocus autocomplete="username">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-medium mb-1">Password</label>
+                        <label class="form-label">Password</label>
                         <input
-                            class="w-full bg-kptv-gray-light border border-kptv-border rounded px-3 py-2 text-gray-100 focus:outline-none focus:border-kptv-blue"
+                            class="form-input"
                             type="password" name="password" required>
                     </div>
                     <div class="mb-6">
@@ -38,13 +39,13 @@
                         </label>
                     </div>
                     <button
-                        class="w-full px-4 py-2 bg-kptv-blue hover:bg-kptv-blue-light rounded transition-colors font-medium"
+                        class="btn-primary w-full"
                         type="submit">Sign In</button>
                 </form>
             </div>
         </div>
-        <div class="text-center mt-4 text-xs text-gray-500">
-            KPTV Proxy &copy; <span id="year"></span> <a href="https://kevinpirnie.com" target="_blank" class="text-kptv-blue hover:text-kptv-blue-light">Kevin C. Pirnie</a>
+        <div class="text-center mt-4 text-xs text-pn-text-dim">
+            KPTV Proxy &copy; <span id="year"></span> <a href="https://kevinpirnie.com" target="_blank" class="text-pn-accent hover:text-pn-lime">Kevin C. Pirnie</a>
         </div>
     </div>
     <script>
