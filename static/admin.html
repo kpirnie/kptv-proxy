@@ -3,14 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>KPTV Proxy</title>
     <link rel="stylesheet" href="/static/admin.css">
     <link rel="stylesheet" href="/settings/custom.css">
     <link rel="icon" type="image/png" href="https://cdn.kevp.us/tv/kptv-icon.png" />
 </head>
 
-<body class="bg-kptv-darker text-gray-100 min-h-screen">
+<body class="app-body min-h-screen">
 
     <!-- overlay -->
     <div id="loading-overlay" class="modal">
@@ -56,8 +56,8 @@
         </div>
     </nav>
 
-    <!-- dashboard -->
-    <div class="container mx-auto px-4 mt-4">
+    <!-- main -->
+    <main id="main-content" class="app-main">
 
         <!-- tabs -->
         <div class="border-b border-kptv-border mb-4">
@@ -760,7 +760,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- MODALS -->
     <!-- source modal -->
