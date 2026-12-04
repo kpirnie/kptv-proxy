@@ -200,6 +200,18 @@ A special thank you to the contributors who help improve this project!
       💡 Faster HLS startup (up to 5x) and self-healing live streams.
     </td>
   </tr>
+
+  <tr>
+    <td align="center">
+      <a href="https://github.com/lklock">
+        <img src="https://avatars.githubusercontent.com/u/22026690" width="100px;" alt="lklock Profile Picture"/><br />
+        <sub><b>lklock</b></sub>
+      </a>
+    </td>
+    <td>
+      💡 Corrected VOD dead streaming on conn.-limited sources
+    </td>
+  </tr>
 </table>
 
 ---
