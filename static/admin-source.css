@@ -159,8 +159,10 @@
         right: 1rem;
         z-index: 9999;
         max-width: 24rem;
-        background: var(--color-pn-card);
-        border: 1px solid var(--color-pn-border-bright);
+        background: color-mix(in oklab, var(--color-pn-card) 70%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        border: 1px solid color-mix(in oklab, var(--color-pn-border-bright) 60%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.35);
         font-family: var(--font-mono);
         font-size: 0.8rem;
         animation: slideIn 0.3s ease-out;
@@ -230,7 +232,9 @@
         overflow: hidden;
         cursor: pointer;
         color: var(--stat);
-        background: linear-gradient(135deg, color-mix(in oklab, var(--stat) 12%, var(--color-pn-card)), var(--color-pn-card));
+        background: linear-gradient(135deg, color-mix(in oklab, var(--stat) 14%, transparent), color-mix(in oklab, var(--color-pn-card) 60%, transparent));
+        backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
         border: 1px solid color-mix(in oklab, var(--stat) 30%, var(--color-pn-border));
         border-radius: var(--radius-pn-lg);
         transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -293,7 +297,7 @@
     }
 
     .channel-item {
-        background: var(--color-pn-card);
+        background: color-mix(in oklab, var(--color-pn-card) 60%, transparent);
         border: 1px solid var(--color-pn-border);
         border-left: 4px solid var(--color-pn-success);
         border-radius: 0 var(--radius-pn) var(--radius-pn) 0;
@@ -303,7 +307,7 @@
     }
 
     .channel-item:hover {
-        background: var(--color-pn-input);
+        background: color-mix(in oklab, var(--color-pn-input) 70%, transparent);
         transform: translateX(2px);
     }
 
@@ -313,7 +317,7 @@
     }
 
     .source-item {
-        background: var(--color-pn-card);
+        background: color-mix(in oklab, var(--color-pn-card) 60%, transparent);
         border: 1px solid var(--color-pn-border);
         border-radius: var(--radius-pn-lg);
         padding: 1rem;
@@ -588,9 +592,18 @@
         --chip: var(--color-pn-text-dim);
     }
 
+    .glass {
+        background: color-mix(in oklab, var(--color-pn-card) 60%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        border: 1px solid color-mix(in oklab, var(--color-pn-border-bright) 55%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
     .pn-card {
-        background: var(--color-pn-card);
-        border: 1px solid var(--color-pn-border);
+        background: color-mix(in oklab, var(--color-pn-card) 60%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        border: 1px solid color-mix(in oklab, var(--color-pn-border-bright) 55%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.25);
         border-radius: var(--radius-pn-lg);
         overflow: hidden;
     }
@@ -600,7 +613,7 @@
         align-items: center;
         gap: 0.5rem;
         padding: 0.625rem 1rem;
-        background: var(--color-pn-card-alt);
+        background: color-mix(in oklab, var(--color-pn-card-alt) 55%, transparent);
         border-bottom: 1px solid var(--color-pn-border);
     }
 
@@ -650,7 +663,7 @@
     .form-input {
         width: 100%;
         padding: 0.5rem 0.75rem;
-        background: var(--color-pn-input);
+        background: color-mix(in oklab, var(--color-pn-input) 70%, transparent);
         color: var(--color-pn-text);
         border: 1px solid var(--color-pn-border);
         border-radius: var(--radius-pn);
