@@ -3,15 +3,23 @@
     "version": "2.0.0",
     "description": "KPTV Proxy Admin Interface",
     "scripts": {
-        "build:css": "tailwindcss -i ./static/admin-source.css -o ./static/admin.css --minify",
+        "build:fonts": "mkdir -p static/fonts && cp node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2 node_modules/@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2 node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2 static/fonts/",
+        "build:css": "npx @tailwindcss/cli -i ./static/admin-source.css -o ./static/admin.css --minify",
         "build:js:concat": "cat static/src/utils.js static/src/tabs.js static/src/modals.js static/src/logs.js static/src/stats.js static/src/channels.js static/src/streams.js static/src/epgchannel.js static/src/logos.js static/src/sources.js static/src/epg.js static/src/xc.js static/src/sd.js static/src/tokens.js static/src/localsources.js static/src/metadata.js static/src/core.js > static/admin-concat.js",
         "build:js:minify": "terser static/admin-concat.js -o static/admin.js -c -m",
         "build:js": "npm run build:js:concat && npm run build:js:minify",
-        "build": "npm run build:css && npm run build:js",
+        "build": "npm run build:fonts && npm run build:css && npm run build:js",
         "clean": "rm -f static/admin-concat.js"
     },
     "devDependencies": {
-        "tailwindcss": "^3.4.1",
+        "@fontsource-variable/jetbrains-mono": "^5.3.0",
+        "@fontsource-variable/orbitron": "^5.3.0",
+        "@fontsource-variable/sora": "^5.3.0",
+        "@tailwindcss/cli": "^4.3.5",
+        "tailwindcss": "^4.3.5",
         "terser": "^5.36.0"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true
     }
 }
