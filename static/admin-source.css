@@ -763,7 +763,6 @@
     }
 
     .brand-logo {
-        height: 2.25rem;
         width: auto;
         filter: drop-shadow(0 0 10px var(--color-pn-accent-glow));
     }
@@ -809,10 +808,6 @@
         padding: 1.25rem;
         margin-bottom: 0.75rem;
         border-bottom: 1px solid var(--color-pn-border);
-    }
-
-    .sidebar-brand .brand-logo {
-        height: 2.5rem;
     }
 
     .sidebar-nav {
@@ -915,7 +910,7 @@
     }
 
     .app-topbar .brand-logo {
-        height: 2rem;
+        height: 2.5rem;
     }
 
     .topbar-actions {
