@@ -52,6 +52,8 @@ COPY --from=builder /app/static/*.html /static/
 COPY --from=builder /app/static/openapi.json /static/
 COPY --from=builder /app/static/admin.css /static/
 COPY --from=builder /app/static/admin.js /static/
+COPY --from=builder /app/static/fonts /static/fonts
+COPY --from=builder /app/static/img /static/img
 COPY loading.ts /static/
 
 WORKDIR /workspace
