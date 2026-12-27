@@ -58,7 +58,7 @@ func writeXCM3UPlaylist(w http.ResponseWriter, sp *proxy.StreamProxy, account *c
 		if contentType == "live" {
 			logo = logoResolver.For(item.name, logo)
 		}
-		group := groupTitleOf(attrs)
+		group := utils.OutputGroup(sp.Config, item.name, contentType, groupTitleOf(attrs))
 		tvgID := proxy.EPGIDForChannel(item.name, epgMap)
 
 		// mapped channels advertise the raw mapped epg id on all three
@@ -142,7 +142,7 @@ func writeSeriesEpisodeEntries(w http.ResponseWriter, sp *proxy.StreamProxy, acc
 	})
 
 	logo := attrs["tvg-logo"]
-	group := groupTitleOf(attrs)
+	group := utils.OutputGroup(sp.Config, channelName, "series", groupTitleOf(attrs))
 
 	for _, season := range seasons {
 		seasonNum, _ := strconv.Atoi(season)
