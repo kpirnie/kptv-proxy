@@ -367,6 +367,18 @@ func loadFromDB() (*Config, error) {
 	if v, ok := settings["ffmpegPreOutput"]; ok && v != "" {
 		cfg.FFmpegPreOutput = strings.Fields(v)
 	}
+	if v, ok := settings["outLiveGroup"]; ok {
+		cfg.OutLiveGroup = v
+	}
+	if v, ok := settings["out247Group"]; ok {
+		cfg.Out247Group = v
+	}
+	if v, ok := settings["outSeriesGroup"]; ok {
+		cfg.OutSeriesGroup = v
+	}
+	if v, ok := settings["outVODGroup"]; ok {
+		cfg.OutVODGroup = v
+	}
 	if v, ok := settings["responseHeaderTimeout"]; ok {
 		if d, err := time.ParseDuration(v); err == nil {
 			cfg.ResponseHeaderTimeout = d
