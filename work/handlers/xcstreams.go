@@ -213,7 +213,7 @@ func buildStreamList(sp *proxy.StreamProxy, contentType, baseURL, username, pass
 		item.channel.Mu.RUnlock()
 
 		streamID := streamIDFromName(item.name)
-		group := groupTitleOf(attrs)
+		group := utils.OutputGroup(sp.Config, item.name, contentType, groupTitleOf(attrs))
 		logo := attrs["tvg-logo"]
 		if contentType == "live" {
 			logo = logoResolver.For(item.name, logo)
@@ -299,7 +299,7 @@ func buildSeriesList(sp *proxy.StreamProxy, baseURL, username, password string) 
 			LastModified: "0",
 			Rating:       "0",
 			BackdropPath: []string{},
-			CategoryID:   categoryIDFromName(groupTitleOf(attrs)),
+			CategoryID:   categoryIDFromName(utils.OutputGroup(sp.Config, item.name, "series", groupTitleOf(attrs))),
 		})
 		num++
 	}
@@ -359,7 +359,7 @@ func buildCategoryList(sp *proxy.StreamProxy, contentType string) []xcCategory {
 		}
 
 		chType := getChannelContentType(item.channel)
-		group := groupTitleOf(item.channel.Streams[0].Attributes)
+		group := utils.OutputGroup(sp.Config, item.name, chType, groupTitleOf(item.channel.Streams[0].Attributes))
 		item.channel.Mu.RUnlock()
 
 		if chType != contentType || seen[group] {
