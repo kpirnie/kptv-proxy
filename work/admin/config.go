@@ -199,6 +199,7 @@ func handleSetConfig(sp *proxy.StreamProxy) http.HandlerFunc {
 		// Reload from SQLite and swap the live config pointer so the saved
 		// settings apply immediately, not only after a graceful restart
 		sp.Config = config.LoadConfig()
+		sp.ReindexGroups()
 
 		addLogEntry("info", "Configuration updated via admin interface")
 
@@ -311,6 +312,7 @@ func handleSetSettings(sp *proxy.StreamProxy) http.HandlerFunc {
 		sp.MasterPlaylistHandler = parser.NewMasterPlaylistHandler(fresh)
 		sp.ImportClient = client.NewHeaderSettingClient(fresh.ResponseHeaderTimeout)
 		sp.ReinitRateLimiters()
+		sp.ReindexGroups()
 
 		addLogEntry("info", "Global settings updated via admin interface")
 

@@ -204,17 +204,18 @@ func (sp *StreamProxy) buildPlaylist(groupFilter, typeFilter string, account *co
 			stream := ch.channel.Streams[0]
 			attrs := stream.Attributes
 
+			// determine content type from the importer's classification
+			contentType := streamContentType(stream)
+			override := utils.OutputGroup(sp.Config, ch.name, contentType, "")
+
 			// skip channels that don't match the group filter
 			if groupFilter != "" {
-				channelGroup := sp.GetChannelGroup(attrs)
+				channelGroup := utils.OutputGroup(sp.Config, ch.name, contentType, sp.GetChannelGroup(attrs))
 				if !strings.EqualFold(channelGroup, groupFilter) {
 					ch.channel.Mu.RUnlock()
 					continue
 				}
 			}
-
-			// determine content type from the importer's classification
-			contentType := streamContentType(stream)
 
 			// skip channels that don't match the requested content type
 			if typeFilter != "" && contentType != typeFilter {
@@ -261,12 +262,17 @@ func (sp *StreamProxy) buildPlaylist(groupFilter, typeFilter string, account *co
 				if key == "tvg-name" || key == "duration" || key == "tvg-id" {
 					continue
 				}
+				if override != "" && (key == "group-title" || key == "tvg-group") {
+					continue
+				}
 				if key == "tvg-logo" && contentType == "live" {
 					continue
 				}
 				playlist.WriteString(fmt.Sprintf(" %s=\"%s\"", key, utils.EscapeM3UAttribute(value)))
 			}
-
+			if override != "" {
+				playlist.WriteString(fmt.Sprintf(" group-title=\"%s\"", utils.EscapeM3UAttribute(override)))
+			}
 			// write the channel name and proxy URL with XC credentials
 			cleanName := utils.SanitizeM3UDisplayName(strings.Trim(ch.name, "\""))
 			playlist.WriteString(fmt.Sprintf(",%s\n", cleanName))

@@ -279,16 +279,18 @@ func (sp *StreamProxy) GetChannelGroup(attrs map[string]string) string {
 	return "All"
 }
 
-// rebuildGroupIndex snapshots the group titles present in the current channel
-// catalog. Built once per import so playlist requests can reject unknown groups
-// without walking the channel map.
+// rebuildGroupIndex snapshots the output group titles present in the current
+// channel catalog. Built once per import and on settings changes so playlist
+// requests can reject unknown groups without walking the channel map.
 func (sp *StreamProxy) rebuildGroupIndex() {
 	groups := make(map[string]struct{})
 
-	sp.Channels.Range(func(_ string, channel *types.Channel) bool {
+	sp.Channels.Range(func(name string, channel *types.Channel) bool {
 		channel.Mu.RLock()
 		if len(channel.Streams) > 0 {
-			groups[strings.ToLower(sp.GetChannelGroup(channel.Streams[0].Attributes))] = struct{}{}
+			stream := channel.Streams[0]
+			group := utils.OutputGroup(sp.Config, name, streamContentType(stream), sp.GetChannelGroup(stream.Attributes))
+			groups[strings.ToLower(group)] = struct{}{}
 		}
 		channel.Mu.RUnlock()
 		return true
@@ -296,6 +298,13 @@ func (sp *StreamProxy) rebuildGroupIndex() {
 
 	sp.groupIndex.Store(&groups)
 	logger.Debug("{proxy/stream - rebuildGroupIndex} Indexed %d groups", len(groups))
+}
+
+// ReindexGroups rebuilds the group index and expires generated output, so changed
+// group overrides apply without waiting for the next import.
+func (sp *StreamProxy) ReindexGroups() {
+	sp.importGeneration.Add(1)
+	sp.rebuildGroupIndex()
 }
 
 // rebuildNameIndex maps every sanitized channel name back to its real name so
