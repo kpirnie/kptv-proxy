@@ -53,8 +53,12 @@ type Config struct {
 	FFmpegMode             bool              `json:"ffmpegMode"`
 	FFmpegPreInput         []string          `json:"ffmpegPreInput"`
 	FFmpegPreOutput        []string          `json:"ffmpegPreOutput"`
+	OutLiveGroup           string            `json:"outLiveGroup"`
+	Out247Group            string            `json:"out247Group"`
+	OutSeriesGroup         string            `json:"outSeriesGroup"`
+	OutVODGroup            string            `json:"outVODGroup"`
 	ResponseHeaderTimeout  time.Duration     `json:"responseHeaderTimeout"`
-	StreamQueueWait        time.Duration     `json:"streamQueueWait"` // Max time a VOD/series request queues for a free provider connection slot before answering 503 (0 disables queueing)
+	StreamQueueWait        time.Duration     `json:"streamQueueWait"`        // Max time a VOD/series request queues for a free provider connection slot before answering 503 (0 disables queueing)
 	SlowClientBufferChunks int               `json:"slowClientBufferChunks"` // Number of chunks to queue per client before considering them too slow
 	TMDBEnabled            bool              `json:"tmdbEnabled"`
 	TMDBAPIKey             string            `json:"tmdbApiKey"`
@@ -149,6 +153,10 @@ func (c *Config) UnmarshalJSON(data []byte) error {
 		FFmpegMode             bool          `json:"ffmpegMode"`
 		FFmpegPreInput         []string      `json:"ffmpegPreInput"`
 		FFmpegPreOutput        []string      `json:"ffmpegPreOutput"`
+		OutLiveGroup           string        `json:"outLiveGroup"`
+		Out247Group            string        `json:"out247Group"`
+		OutSeriesGroup         string        `json:"outSeriesGroup"`
+		OutVODGroup            string        `json:"outVODGroup"`
 		ResponseHeaderTimeout  string        `json:"responseHeaderTimeout"`
 		StreamQueueWait        string        `json:"streamQueueWait"`
 		Sources                []SourceAlias `json:"sources"`
@@ -175,6 +183,10 @@ func (c *Config) UnmarshalJSON(data []byte) error {
 	c.FFmpegMode = aux.FFmpegMode
 	c.FFmpegPreInput = aux.FFmpegPreInput
 	c.FFmpegPreOutput = aux.FFmpegPreOutput
+	c.OutLiveGroup = aux.OutLiveGroup
+	c.Out247Group = aux.Out247Group
+	c.OutSeriesGroup = aux.OutSeriesGroup
+	c.OutVODGroup = aux.OutVODGroup
 	c.SlowClientBufferChunks = aux.SlowClientBufferChunks
 	c.TMDBEnabled = aux.TMDBEnabled
 	c.TMDBAPIKey = aux.TMDBAPIKey
@@ -533,6 +545,10 @@ func PersistSettings(cfg *Config) error {
 		"ffmpegMode":             strconv.FormatBool(cfg.FFmpegMode),
 		"ffmpegPreInput":         strings.Join(cfg.FFmpegPreInput, " "),
 		"ffmpegPreOutput":        strings.Join(cfg.FFmpegPreOutput, " "),
+		"outLiveGroup":           cfg.OutLiveGroup,
+		"out247Group":            cfg.Out247Group,
+		"outSeriesGroup":         cfg.OutSeriesGroup,
+		"outVODGroup":            cfg.OutVODGroup,
 		"responseHeaderTimeout":  cfg.ResponseHeaderTimeout.String(),
 		"streamQueueWait":        cfg.StreamQueueWait.String(),
 		"slowClientBufferChunks": strconv.Itoa(cfg.SlowClientBufferChunks),

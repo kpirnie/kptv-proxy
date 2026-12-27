@@ -47,6 +47,10 @@ func MigrateFromJSON() {
 		FFmpegMode            bool     `json:"ffmpegMode"`
 		FFmpegPreInput        []string `json:"ffmpegPreInput"`
 		FFmpegPreOutput       []string `json:"ffmpegPreOutput"`
+		OutLiveGroup          string   `json:"outLiveGroup"`
+		Out247Group           string   `json:"out247Group"`
+		OutSeriesGroup        string   `json:"outSeriesGroup"`
+		OutVODGroup           string   `json:"outVODGroup"`
 		ResponseHeaderTimeout string   `json:"responseHeaderTimeout"`
 		Sources               []struct {
 			Name                   string `json:"name"`
@@ -118,6 +122,10 @@ func MigrateFromJSON() {
 		"ffmpegMode":            boolstr(cf.FFmpegMode),
 		"ffmpegPreInput":        strings_join(cf.FFmpegPreInput),
 		"ffmpegPreOutput":       strings_join(cf.FFmpegPreOutput),
+		"outLiveGroup":          cf.OutLiveGroup,
+		"out247Group":           cf.Out247Group,
+		"outSeriesGroup":        cf.OutSeriesGroup,
+		"outVODGroup":           cf.OutVODGroup,
 		"responseHeaderTimeout": cf.ResponseHeaderTimeout,
 	}
 	for k, v := range import_strings {
