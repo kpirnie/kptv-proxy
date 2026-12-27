@@ -84,6 +84,27 @@ func ContentTypeOfStream(stream *types.Stream) types.ContentType {
 	return types.ContentTypeLive
 }
 
+// OutputGroup returns the group title an output advertises for a channel. A
+// configured override replaces the source group; a blank one keeps it. Channels
+// named with the "z - " prefix are 24/7 and only ever take the 24/7 override.
+func OutputGroup(cfg *config.Config, name, contentType, group string) string {
+	var override string
+	switch {
+	case strings.HasPrefix(name, "z - "):
+		override = cfg.Out247Group
+	case contentType == "series":
+		override = cfg.OutSeriesGroup
+	case contentType == "vod":
+		override = cfg.OutVODGroup
+	default:
+		override = cfg.OutLiveGroup
+	}
+	if override == "" {
+		return group
+	}
+	return override
+}
+
 // LogURL provides intelligent URL formatting for logging output based on application
 // configuration settings, enabling secure logging by obfuscating sensitive URL components
 // when privacy protection is enabled. The function serves as the primary interface for
