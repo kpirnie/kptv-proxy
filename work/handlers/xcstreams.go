@@ -184,7 +184,7 @@ func getChannelContentType(ch *types.Channel) string {
 // buildStreamList iterates sorted channels and builds the XC stream list for a
 // given content type. Channels are always ordered alphabetically by name.
 func buildStreamList(sp *proxy.StreamProxy, contentType, baseURL, username, password string) []xcStream {
-	var streams []xcStream
+	streams := []xcStream{}
 	num := 1
 
 	// channel-name -> mapped epg_id; unmapped channels fall back to the dummy id
@@ -348,7 +348,7 @@ func buildSeriesList(sp *proxy.StreamProxy, baseURL, username, password string) 
 // given content type. Category order follows first-seen in alphabetical channel order.
 func buildCategoryList(sp *proxy.StreamProxy, contentType string) []xcCategory {
 	seen := make(map[string]bool)
-	var categories []xcCategory
+	categories := []xcCategory{}
 
 	for _, item := range getSortedChannels(sp) {
 		item.channel.Mu.RLock()
