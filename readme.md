@@ -214,6 +214,14 @@ A special thank you to the contributors who help improve this project!
   </tr>
 </table>
 
+### 🛡️ Security Research & Responsible Disclosure
+
+A special thank you to the security researchers who help keep KPTV Proxy secure through responsible vulnerability disclosure.
+
+- **[Ugur Celik (@ucsurf)](https://github.com/ucsurf)** — Discovered and responsibly disclosed an API token authorization vulnerability (December 2026).
+
+For information on privately reporting security vulnerabilities, please see [SECURITY.md](SECURITY.md).
+
 ---
 
 ## Architecture Overview
