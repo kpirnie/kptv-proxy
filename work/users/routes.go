@@ -23,7 +23,7 @@ func SetupUserRoutes(router *mux.Router) {
 	router.HandleFunc("/api/auth/permissions", RequireAuth(HandleGetPermissions)).Methods("GET")
 
 	// Token management — session only
-	router.HandleFunc("/api/auth/tokens", RequireAuth(HandleGetTokens)).Methods("GET")
-	router.HandleFunc("/api/auth/tokens", RequireAuth(HandleCreateToken)).Methods("POST")
-	router.HandleFunc("/api/auth/tokens", RequireAuth(HandleDeleteToken)).Methods("DELETE")
+	router.HandleFunc("/api/auth/tokens", RequireSession(HandleGetTokens)).Methods("GET")
+	router.HandleFunc("/api/auth/tokens", RequireSession(HandleCreateToken)).Methods("POST")
+	router.HandleFunc("/api/auth/tokens", RequireSession(HandleDeleteToken)).Methods("DELETE")
 }

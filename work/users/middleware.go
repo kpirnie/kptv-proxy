@@ -34,6 +34,25 @@ func RequireAuth(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// RequireSession wraps a handler requiring a valid authenticated session.
+// Bearer tokens are not accepted to prevent privilege escalation.
+func RequireSession(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if cookie, err := r.Cookie(sessionCookieName); err == nil {
+			if GetSession(cookie.Value) != nil {
+				next(w, r)
+				return
+			}
+		}
+
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusUnauthorized)
+		utils.WriteJSON(w, map[string]string{
+			"error": "unauthorized",
+		})
+	}
+}
+
 // RequireAuthWithPerm wraps a handler requiring both authentication and a
 // specific permission. Only applies permission checks to token-based auth —
 // session-based (admin) auth always has full access.
