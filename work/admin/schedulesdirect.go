@@ -33,7 +33,7 @@ func handleSDDiscover(_ *proxy.StreamProxy) http.HandlerFunc {
 
 		logger.Debug("{admin/schedulesdirect - handleSDDiscover} Discovering lineups for SD user: %s", request.Username)
 
-		lineups, err := schedulesdirect.DiscoverLineups(request.Username, request.Password)
+		lineups, err := schedulesdirect.DiscoverLineups(request.Username, hashSDPassword(request.Password))
 		if err != nil {
 			logger.Error("{admin/schedulesdirect - handleSDDiscover} Discovery failed for %s: %v", request.Username, err)
 			w.WriteHeader(http.StatusUnauthorized)
